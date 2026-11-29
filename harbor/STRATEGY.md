@@ -9,7 +9,7 @@ Sources: Smith.ai, Goodcall and My AI Front Desk (their public sites, read in th
 | What they do | What it tells you |
 |---|---|
 | Entry plans start around **$79/month** (Goodcall, My AI Front Desk), but the cheap tiers leave out bookings, languages or transfers. | Harbor charges more (€149) and justifies it by including everything, plus setup done for you. |
-| Smith.ai sells **per call**, with a small free allowance. | Owners like knowing what one call costs. Harbor's "€0.30 per extra call" covers that. |
+| Smith.ai sells **per call**, with a small free allowance. | Owners like knowing what one call costs. Harbor's "€0.20 per extra minute" covers that. |
 | The value pitch is always the **cost of a missed call** vs. **a receptionist's salary**, never "AI". | Sell the result (calls answered, jobs booked), not the technology. |
 | Every site lets you **hear it** (a demo call, recordings or a phone number). | A demo number is the most important sales tool you can have. |
 | **Industry pages** (dentists, HVAC, law, real estate…). | Owners want proof that it understands *their* calls. Harbor now has 19 of these pages plus a directory of 57 business types. |
@@ -26,16 +26,16 @@ Sources: Smith.ai, Goodcall and My AI Front Desk (their public sites, read in th
 
 **Harbor membership: €149/month excluding VAT**, or €1,490/year (2 months free).
 - Everything included: 24/7 answering, bookings, the caller's language, Sales mode, urgent-call transfer, VIP numbers, text summaries, missed-call text-back, woman or man voice, calendar and CRM sync, personal setup, free changes.
-- 400 calls a month included, then €0.30 per call.
+- 600 minutes a month included (about 10 calls a day), then €0.20 per minute.
 - Each extra location costs €99/month (its own number and rules).
 
 **Why one plan instead of three:**
 - With three tiers, owners compare and hesitate. With one, the only question is "yes or no", which makes the decision faster.
 - Every member gets the full product, so every customer is a good example of Harbor working.
 - It's simpler to explain on a cold call: "€149 a month, everything included, no contract."
-- The risk is a very busy business using lots of calls. The 400-call limit and €0.30 per extra call cover your costs, and the €99 per extra location handles multi-site businesses.
+- The risk is a very busy business using lots of calls. The 600-minute allowance and €0.20 per extra minute cover your costs, and the €99 per extra location handles multi-site businesses.
 
-**Your costs per call** (Twilio voice minutes plus AI on Haiku 5.5) should be well under €0.30, so 400 calls fit comfortably inside €149. Check this against your first real customer's bill before you scale.
+**Your costs:** in Lithuania the phone line is about €0.15 a minute all-in (Twilio lists $0.092/min to receive on a local Lithuanian number, plus the live voice service); the AI is under a cent per call. A member using all 600 minutes costs about €100, leaving about €50; a typical member leaves €90 to €110. Buy local numbers, never Twilio mobile-type numbers ($0.355/min), and ask a Lithuanian VoIP carrier about bringing your own line (BYOC). Full comparison: the Harbor Market Report.
 
 A setup fee (€99–€299 one-off, waived on yearly plans) is common in the EU and pays for your setup time. Add it once you have 3–5 happy customers.
 
