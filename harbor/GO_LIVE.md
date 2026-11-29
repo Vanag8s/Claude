@@ -1,15 +1,15 @@
 # Go live: from demo to a business people pay for
 
-Harbor's code is finished for all of this. Each step below needs an account in **your** name, because it involves money or a phone number. Budget: about 2 hours and about $10 to start.
+Harbor's code is finished for all of this. Each step below needs an account in **your** name, because it involves money or a phone number. Budget: about 2 hours and about €40 for the first month.
 
 | # | What | Why | Cost |
 |---|---|---|---|
 | 1 | **AI key**: Gemini (free) or Claude (best) | The brain: understands, answers, sells | Free / ~1–2¢ per message |
-| 2 | **Vercel**: hosts the website | People can visit it | Free |
+| 2 | **Vercel**: hosts the website | People can visit it | Pro ~$20/month (the free plan is not for businesses) |
 | 3 | **Upstash**: a small database | Remembers each business's info | Free |
 | 4 | **Fly.io**: hosts the live voice server | Real-time phone calls | ~$5/month total |
-| 5 | **Twilio**: phone number, calls and texts | Customers call or text it | ~$1/month + ~1–2¢/min, texts ~1–8¢ each depending on country |
-| 6 | **Stripe**: payment links | Members pay you monthly | 2.9% + 30¢ per payment |
+| 5 | **Twilio**: phone number, calls and texts | Customers call or text it | Number a few €/month; Lithuania: ~$0.09/min to receive on a local number + the voice service; texts $0.0075 in, $0.058 out |
+| 6 | **Stripe**: payment links | Members pay you monthly | About 1.5% + €0.25 per EU card payment |
 
 ---
 
