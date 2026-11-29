@@ -190,6 +190,11 @@ try {
   await ep.goto(base + '/', { waitUntil: 'networkidle' }); await ep.waitForTimeout(300);
   ok('Non-Stripe links are ignored (sign-up form instead)', (await ep.getAttribute('[data-plan=harbor]', 'href')) === '#join');
   await ectx.close();
+  const pctx = await b.newContext(); const pp = await pctx.newPage();
+  await pp.route('**/config/plans.json', r => r.fulfill({ json: { harbor: { monthly: 'https://harbor.lemonsqueezy.com/checkout/buy/abc', yearly: '' } } }));
+  await pp.goto(base + '/', { waitUntil: 'networkidle' }); await pp.waitForTimeout(300);
+  ok('Works with payment providers other than Stripe (Lemon Squeezy)', (await pp.getAttribute('[data-plan=harbor]', 'href')) === 'https://harbor.lemonsqueezy.com/checkout/buy/abc');
+  await pctx.close();
 
   // Legal checklist + cinematic sections
   const lctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const lp = await lctx.newPage();

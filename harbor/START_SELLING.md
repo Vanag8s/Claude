@@ -36,7 +36,7 @@ Technical commands are in `GO_LIVE.md`.
 | Database | upstash.com → Redis → Create | REST URL + token |
 | Voice server | fly.io (add a card; about €5/month) | app |
 | Phone | twilio.com (**upgrade from trial**, add €20) | Account SID, Auth Token, phone number |
-| Payments | stripe.com (activate with your business details and bank account) | payment links |
+| Payments | Invoice + bank transfer to start; or Paddle / Lemon Squeezy / PayPal / Paysera (see GO_LIVE.md step 6) | payment links |
 
 - Use **paid** AI for real customers. The free Gemini tier is fine for testing only, and Google's terms may restrict it in the EU.
 - A Twilio **trial** can only call your own verified number and plays a trial message first, so upgrade it before customers call.

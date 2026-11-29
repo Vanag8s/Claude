@@ -9,7 +9,7 @@ Harbor's code is finished for all of this. Each step below needs an account in *
 | 3 | **Upstash**: a small database | Remembers each business's info | Free |
 | 4 | **Fly.io**: hosts the live voice server | Real-time phone calls | ~$5/month total |
 | 5 | **Twilio**: phone number, calls and texts | Customers call or text it | Number a few €/month; Lithuania: ~$0.09/min to receive on a local number + the voice service; texts $0.0075 in, $0.058 out |
-| 6 | **Stripe**: payment links | Members pay you monthly | About 1.5% + €0.25 per EU card payment |
+| 6 | **Payments**: invoice, Paddle, Lemon Squeezy, PayPal or Paysera | Members pay you monthly | Bank transfer: ~free. Card providers: ~1.5–5% per payment |
 
 ---
 
@@ -53,10 +53,15 @@ fly deploy
 
 For the website's "Call me" demo, also add `DEMO_FROM_NUMBER`, `LIVE_VOICE_URL` and `DEMO_ALLOWED_PREFIXES` to Vercel (see `VOICE_SETUP.md`).
 
-## 6. Take payments (Stripe)
-1. stripe.com → **Product catalog → Add product**: "Harbor membership" with two prices: €149/month and €1,490/year.
-2. **Payment Links → New** for each one, then paste the links into `config/plans.json`.
-3. Redeploy. The membership buttons now go straight to checkout.
+## 6. Take payments (Stripe is not required)
+Pick ONE. If your Stripe account is locked, don't open a new Stripe account to get around it; that breaks Stripe's rules. Ask their support why it was locked, and meanwhile use one of these:
+
+- **A. Invoice and bank transfer (start here, works today).** Leave `config/plans.json` empty. The "Start my membership" button opens the sign-up form; you send a monthly invoice (€149 + VAT if you're VAT-registered) and they pay by bank transfer. Normal for businesses in Lithuania. Ask for direct debit or a standing order so it's paid every month automatically.
+- **B. Paddle (paddle.com) or Lemon Squeezy (lemonsqueezy.com).** Card subscriptions with a checkout link. They act as the seller ("merchant of record"), so they also handle EU VAT for you. Create a product "Harbor membership" with €149/month and €1,490/year, copy the two checkout links into `config/plans.json`.
+- **C. PayPal subscriptions** (paypal.com → Business → Subscriptions). Paste the subscribe link into `config/plans.json`.
+- **D. Lithuanian/Baltic providers: Paysera (paysera.lt) or Montonio (montonio.com).** Ask them about recurring card payments for a monthly membership, then paste the payment link into `config/plans.json`.
+
+The website accepts checkout links from Stripe, Paddle, Lemon Squeezy, PayPal, Paysera and Montonio. Then fill in the provider's name in `legal/privacy.html` and `legal/terms.html` (marked in yellow).
 
 ## 7. Sign up your first business (for example a waterpark)
 1. On a call with the owner, open **/setup.html** and paste their website, or write down what they tell you: hours, prices, age rules, what to sell.

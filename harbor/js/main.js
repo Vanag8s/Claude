@@ -158,11 +158,14 @@
   }));
   /* ---------- Payment links (Stripe) ---------- */
   let billing = 'monthly', links = null;
+  // Checkout pages Harbor trusts: Stripe, Paddle, Lemon Squeezy, PayPal, Paysera, Montonio.
+  const PAY_HOSTS = ['buy.stripe.com', 'checkout.stripe.com', 'pay.paddle.io', 'buy.paddle.com', 'lemonsqueezy.com', 'paypal.com', 'paysera.com', 'paysera.lt', 'montonio.com'];
+  const payOk = u => { try { const x = new URL(u); return x.protocol === 'https:' && PAY_HOSTS.some(h => x.hostname === h || x.hostname.endsWith('.' + h)); } catch { return false; } };
   const applyLinks = () => {
     if (!links) return;
     $$('[data-plan]').forEach(a => {
       const url = links[a.dataset.plan]?.[billing];
-      if (url && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(url)) { a.href = url; a.rel = 'noopener'; a.dataset.pay = '1'; }
+      if (url && payOk(url)) { a.href = url; a.rel = 'noopener'; a.dataset.pay = '1'; }
       else { a.href = '#join'; delete a.dataset.pay; }
     });
   };
