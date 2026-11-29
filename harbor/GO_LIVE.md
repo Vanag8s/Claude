@@ -22,8 +22,9 @@ Harbor picks whichever key it finds.
 ## 2. Put the website on Vercel
 1. vercel.com → sign up with GitHub → **Add New → Project** → choose this repository.
 2. **Root Directory:** `harbor`. Click **Deploy**.
-3. **Settings → Environment Variables:** add your AI key, plus the ones in steps 3 and 5.
-4. Optional: add your own domain under **Settings → Domains**.
+3. **Settings → Environment Variables:** add your AI key, plus the ones in steps 3 and 5. Also add `CRON_SECRET` (any long random password you make up). It switches on the Monday results text that every member gets.
+4. Vercel's free plan is only for personal projects. Because Harbor is a business, use **Pro (about $20/month)**.
+5. Optional: add your own domain under **Settings → Domains**.
 
 ## 3. Create the database (Upstash)
 upstash.com → **Create Database** (Redis, free) → copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` → add both to **Vercel** and to **Fly** (step 4).
@@ -40,7 +41,7 @@ fly deploy
 
 ## 5. Get a phone number (Twilio)
 1. twilio.com → sign up. The free trial gives credit and can call your own verified phone.
-2. **Phone Numbers → Buy a number.**
+2. **Phone Numbers → Buy a number.** Choose a **local** Lithuanian number (not "mobile": incoming minutes cost about 4× more) and tick **Voice** and **SMS**.
 3. **Voice → Settings:** turn on **ConversationRelay** and accept the AI features addendum.
 4. Connect the number to Harbor with one command:
    ```bash
@@ -65,6 +66,7 @@ For the website's "Call me" demo, also add `DEMO_FROM_NUMBER`, `LIVE_VOICE_URL` 
 5. They forward their calls to that number (when busy, after hours, or always).
 6. **Website chat:** after saving, the setup page shows one line of code. The owner (or you) pastes it into their website, just before `</body>`. A "Chat with us" button appears, answered by their Harbor. Bookings and messages are texted to the owner.
 7. Put the owner's mobile in **Owner phone** in their profile. Every booking, message and sale from calls, texts and chat is texted there.
+8. Tell the owner they can text their Harbor number to change what it says (for example "Closed on 24 December"), or text REPORT for this week's results. Every Monday they also get a results text automatically.
 
 ## 8. Your own demo line (so prospects can call or text Harbor)
 1. Buy one more Twilio number, connect it (step 5), and save a demo business profile for it in /setup.html, for example a barbershop or the waterpark example.
