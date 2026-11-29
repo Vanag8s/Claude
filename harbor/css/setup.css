@@ -50,3 +50,5 @@
 .hint--small{font-size:13px;margin-top:8px}
 
 .pform select{width:100%;margin-top:6px;background:var(--shell);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:15.5px var(--sans);color:var(--ink)}
+
+.chan{font-size:17px;margin:22px 0 6px}.chans{margin:0 0 10px;padding-left:18px;line-height:1.6}.chans li{margin:4px 0}.embed{background:#0F1E33;color:#EAF5FB;padding:12px 14px;border-radius:12px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap;word-break:break-all}

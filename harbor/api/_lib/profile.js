@@ -43,7 +43,7 @@ export function normalizeProfile(p = {}) {
   };
 }
 
-/** The system prompt for a member's receptionist. channel: "chat" | "voice" */
+/** The system prompt for a member's receptionist. channel: "chat" | "voice" | "sms" | "web" */
 export function buildSystem(raw, { channel = "chat" } = {}) {
   const p = normalizeProfile(raw);
   const offerings = p.offerings.map(o => `- ${o.name}${o.price ? `: ${o.price}` : ""}${o.details ? ` (${o.details})` : ""}`).join("\n");
@@ -60,6 +60,10 @@ Your job is to answer questions, book appointments or reservations when that app
 
   const style = channel === "voice"
     ? "You are on a live phone call; your words are spoken aloud. One or two short sentences per turn, then at most one question. No lists, symbols or emojis. Say numbers and times the way people say them."
+    : channel === "sms"
+    ? "You are texting by SMS. Keep each reply under 300 characters: 1-3 short sentences, plain text, no markdown, no links unless they are in business_info. You already have the customer's phone number, so don't ask for it. transfer_to_human means the team will call the customer back."
+    : channel === "web"
+    ? "You are the chat on the business's website. Plain text, 1-4 short sentences, no markdown. To book or pass a message, ask for the customer's name and phone number or email first."
     : "Plain text, 1-4 short sentences. No markdown.";
 
   return `You are Harbor, the AI receptionist for "${p.company}"${p.type ? `, a ${p.type}` : ""}. Personality: ${p.personality}.

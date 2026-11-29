@@ -193,7 +193,7 @@
         state.id = r.id; state.key = r.admin_key;
         try { localStorage.setItem('harbor_admin', JSON.stringify({ id: state.id, key: state.key })); } catch {}
         $('bizId').textContent = state.id; $('bizKey').textContent = state.key;
-        $('editLink').href = `/setup.html?id=${encodeURIComponent(state.id)}`; $('keyBox').hidden = false;
+        $('editLink').href = `/setup.html?id=${encodeURIComponent(state.id)}`; $('keyBox').hidden = false; showEmbed();
       }
       state.dirty = false; $('saveState').textContent = 'Saved ✓';
       msg.textContent = p.phone_number ? `Saved! Calls to ${p.phone_number} will be answered as ${p.company}.` : 'Saved! Add your Harbor phone number above so calls reach this profile.';
@@ -202,6 +202,11 @@
     btn.disabled = false;
   });
   $('copyKey').addEventListener('click', () => navigator.clipboard?.writeText(state.key));
+  function showEmbed() {
+    const code = `<script src="${location.origin}/js/widget.js" data-business="${state.id}" defer></script>`;
+    $('embedCode').textContent = code;
+  }
+  $('copyEmbed')?.addEventListener('click', () => navigator.clipboard?.writeText($('embedCode').textContent));
 
   // Keep a draft in this browser so nothing is lost
   setInterval(() => { try { localStorage.setItem('harbor_draft', JSON.stringify(readProfile())); } catch {} }, 4000);
@@ -212,7 +217,7 @@
     let saved = null; try { saved = JSON.parse(localStorage.getItem('harbor_admin') || 'null'); } catch {}
     if (id && saved?.id === id) {
       const r = await fetch(`/api/business?id=${encodeURIComponent(id)}`, { headers: { 'x-admin-key': saved.key } }).then(r => r.ok ? r.json() : null).catch(() => null);
-      if (r?.profile) { state.id = id; state.key = saved.key; fillProfile(r.profile); $('saveState').textContent = 'Saved ✓'; resetTest(); return; }
+      if (r?.profile) { state.id = id; state.key = saved.key; fillProfile(r.profile); $('saveState').textContent = 'Saved ✓'; resetTest(); if ($('bizId')) { $('bizId').textContent = id; $('bizKey').textContent = saved.key; $('keyBox').hidden = false; showEmbed(); } return; }
     }
     let draft = null; try { draft = JSON.parse(localStorage.getItem('harbor_draft') || 'null'); } catch {}
     if (draft?.company) fillProfile(draft); else { addRow('offerings'); addRow('faq'); changed(true); }

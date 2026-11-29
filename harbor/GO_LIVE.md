@@ -8,7 +8,7 @@ Harbor's code is finished for all of this. Each step below needs an account in *
 | 2 | **Vercel**: hosts the website | People can visit it | Free |
 | 3 | **Upstash**: a small database | Remembers each business's info | Free |
 | 4 | **Fly.io**: hosts the live voice server | Real-time phone calls | ~$5/month total |
-| 5 | **Twilio**: phone number + calls | Customers call it | ~$1/month + ~1–2¢/min |
+| 5 | **Twilio**: phone number, calls and texts | Customers call or text it | ~$1/month + ~1–2¢/min, texts ~1–8¢ each depending on country |
 | 6 | **Stripe**: payment links | Members pay you monthly | 2.9% + 30¢ per payment |
 
 ---
@@ -48,6 +48,7 @@ fly deploy
      --number +15550100 --voice https://harbor-live-voice.fly.dev --site https://your-site.vercel.app
    ```
 5. **Call the number.** You're talking to Harbor. Interrupt it, ask a price, try to buy something.
+6. **Text the number.** Harbor texts back as that business, in your language. Texting only works when you include `--site` in step 4 and the number can receive texts: when you buy it, check that **SMS** is ticked under Capabilities. Not every country's numbers can receive texts. If yours can't, calls still work, and you can buy a second, SMS-capable number for texting.
 
 For the website's "Call me" demo, also add `DEMO_FROM_NUMBER`, `LIVE_VOICE_URL` and `DEMO_ALLOWED_PREFIXES` to Vercel (see `VOICE_SETUP.md`).
 
@@ -61,7 +62,13 @@ For the website's "Call me" demo, also add `DEMO_FROM_NUMBER`, `LIVE_VOICE_URL` 
 2. Pick **Sales** if they want Harbor to sell, then pick **Woman** or **Man** for the voice.
 3. Test it together in the chat on the right, then **Save**.
 4. Buy them a Twilio number, run `npm run twilio:connect`, put the number in their profile, and save again.
-5. They forward their calls to that number (when busy, after hours, or always). Done.
+5. They forward their calls to that number (when busy, after hours, or always).
+6. **Website chat:** after saving, the setup page shows one line of code. The owner (or you) pastes it into their website, just before `</body>`. A "Chat with us" button appears, answered by their Harbor. Bookings and messages are texted to the owner.
+7. Put the owner's mobile in **Owner phone** in their profile. Every booking, message and sale from calls, texts and chat is texted there.
+
+## 8. Your own demo line (so prospects can call or text Harbor)
+1. Buy one more Twilio number, connect it (step 5), and save a demo business profile for it in /setup.html, for example a barbershop or the waterpark example.
+2. Put the number in `config/demo.json` as `"phone": "+370..."` and redeploy. The homepage then shows **"Try it now: Call or text"** with your number.
 
 ---
 

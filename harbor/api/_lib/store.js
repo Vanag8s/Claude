@@ -54,3 +54,19 @@ export async function businessForNumber(number) {
   const db = await readAll();
   return db.businesses[db.numbers[d]] || null;
 }
+
+/** Short conversation memory for text and website chats (kept 7 days). */
+const THREAD_TTL = 7 * 24 * 3600;
+export async function getThread(key) {
+  if (URL_ && TOKEN) { const v = await redis("GET", `thread:${key}`); return v ? JSON.parse(v) : null; }
+  const t = (await readAll()).threads?.[key];
+  return t && Date.now() - t.at < THREAD_TTL * 1000 ? t : null;
+}
+export async function saveThread(key, thread) {
+  const t = { ...thread, at: Date.now() };
+  if (URL_ && TOKEN) { await redis("SET", `thread:${key}`, JSON.stringify(t), "EX", THREAD_TTL); return; }
+  const db = await readAll();
+  db.threads = db.threads || {};
+  db.threads[key] = t;
+  await writeAll(db);
+}

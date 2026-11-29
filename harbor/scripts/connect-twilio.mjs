@@ -4,7 +4,8 @@
 //     --number +15550100 --voice https://harbor-live-voice.fly.dev --site https://yourdomain.com
 //
 // Sets: "A call comes in" → live voice server /twiml, "Primary handler fails" → classic line on the
-// website (/api/voice/incoming), and clears the status callback (the live server sends text-backs itself).
+// website (/api/voice/incoming), "A message comes in" → /api/sms/incoming (customers can text Harbor),
+// and clears the status callback (the live server sends text-backs itself).
 // Add --dry-run to see what would change without changing anything.
 import { createRequire } from "node:module";
 const twilio = createRequire(import.meta.url)("twilio");
@@ -27,10 +28,13 @@ const update = {
   voiceUrl: `${voice}/twiml`, voiceMethod: "POST",
   voiceFallbackUrl: site ? `${site}/api/voice/incoming` : "", voiceFallbackMethod: "POST",
   statusCallback: "",
+  ...(site ? { smsUrl: `${site}/api/sms/incoming`, smsMethod: "POST" } : {}),
 };
 console.log(`Number:        ${num.phoneNumber} (${num.friendlyName})`);
 console.log(`Calls go to:   ${update.voiceUrl}`);
 console.log(`Backup line:   ${update.voiceFallbackUrl || "(none)"}`);
+console.log(`Texts go to:   ${update.smsUrl || "(add --site to turn on texting)"}`);
+if (num.capabilities && num.capabilities.sms === false) console.log("! This number can't receive texts. Buy an SMS-capable number for texting (calls still work).");
 if (dry) { console.log("\nDry run: nothing changed."); process.exit(0); }
 await client.incomingPhoneNumbers(num.sid).update(update);
 

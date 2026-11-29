@@ -211,6 +211,15 @@
     $('#formDone').setAttribute('tabindex', '-1'); $('#formDone').focus();
   });
 
+  /* ---------- Live demo number (config/demo.json) ---------- */
+  fetch('/config/demo.json').then(r => (r.ok ? r.json() : null)).then(d => {
+    const n = String(d?.phone || '').replace(/[^\d+]/g, '');
+    if (!/^\+\d{8,15}$/.test(n)) return;
+    $('#demoNum').textContent = d.phone; $('#demoCall').href = 'tel:' + n; $('#demoText').href = 'sms:' + n;
+    $('#demoLine').hidden = false;
+    $$('#demoCall, #demoText').forEach(a => a.addEventListener('click', () => window.hTrack?.('demo_line', { how: a.id })));
+  }).catch(() => {});
+
   /* ---------- Industry directory search ---------- */
   const ds = $('#dirSearch');
   if (ds) ds.addEventListener('input', () => {

@@ -119,3 +119,4 @@ body:has(.hero--bright) .nav:not(.is-scrolled) .nav__toggle span{background:var(
 @media (max-width:900px){.one{grid-template-columns:1fr}.know{grid-template-columns:1fr}}
 @media (max-width:640px){.steps--five{grid-template-columns:1fr}.one__list .checks{grid-template-columns:1fr}.one__card{padding:30px 24px}.one__list{padding:28px 22px}.one__card .plan__price b{font-size:58px}}
 .steps--five .step::after{background:linear-gradient(90deg,var(--ocean),var(--mint))}
+.demoline{margin:18px 0 0;font-size:16px;color:var(--ink-2)}.demoline a{color:var(--ocean);font-weight:700}.demoline b{color:var(--ink);margin-left:4px}

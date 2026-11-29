@@ -124,6 +124,46 @@ const uAnth = { messages: { create: async p => { up = p; return { stop_reason: "
 r = await run(understand, { text: "We are Lagoon Bay. Open 10-21. Kids under 14 need an adult." }, { anthropic: uAnth });
 ok("Free-text description becomes a structured profile", r.code === 200 && r.body.profile.company === "Lagoon Bay Waterpark" && r.body.missing[0] === "Towel prices" && up.output_config.format.type === "json_schema" && up.system.includes("word for word"));
 
+// ---- Texting (SMS) and website chat ----
+process.env.VOICE_SKIP_SIGNATURE = "1";
+const { default: smsIn } = await import("../api/sms/incoming.js");
+const { default: widget } = await import("../api/widget.js");
+const { ownerLine } = await import("../api/_lib/agent.js");
+const barber = { id: "barb01", profile: { ...EXAMPLE_WATERPARK, company: "Fade Lab Barbers", type: "barbershop", mode: "receptionist", phone_number: "+37052000111", owner_phone: "+37060000999", language: "Lithuanian" } };
+const threads = new Map(); const sent = [];
+const sres = () => ({ code: 0, out: "", headers: {}, status(c) { this.code = c; return this; }, send(b) { this.out = b; return this; }, json(b) { this.out = JSON.stringify(b); return this; }, setHeader(k, v) { this.headers[k] = v; }, end() { return this; } });
+const sDeps = (calls, extra = {}) => ({ anthropic: { beta: { messages: { create: async p => { sDeps.last = p; return calls.shift(); } } } }, businessForNumber: async n => (n === barber.profile.phone_number ? barber : null), getThread: async k => threads.get(k) || null, saveThread: async (k, t) => threads.set(k, t), notify: async (text, payload) => sent.push({ text, payload }), ...extra });
+const text = async (body, deps) => { const res = sres(); await smsIn({ method: "POST", headers: {}, body }, res, deps); return res; };
+let sr = await text({ From: "+37061234567", To: "+37052000111", Body: "Labas, ar turite laiko šeštadienį?" }, sDeps([{ stop_reason: "end_turn", content: [{ type: "text", text: "Labas! Šeštadienį turime 11:30 arba 14:15. Kuris tinka?" }] }]));
+ok("A text to the Harbor number is answered as that business", sr.code === 200 && sr.headers["Content-Type"] === "text/xml" && sr.out.includes("Fade Lab Barbers") && sr.out.includes("14:15") && sDeps.last.system[0].text.includes("Fade Lab Barbers") && sDeps.last.system[0].text.includes("texting by SMS"));
+ok("First text says it's an AI assistant", sr.out.includes("AI assistant"));
+sr = await text({ From: "+37061234567", To: "+37052000111", Body: "14:15 tinka, Tomas" }, sDeps([
+  { stop_reason: "tool_use", content: [{ type: "tool_use", id: "b1", name: "book", input: { name: "Tomas", what: "Haircut", when: "Saturday 14:15", callback_number: "", notes: "" } }] },
+  { stop_reason: "end_turn", content: [{ type: "text", text: "Užregistruota šeštadienį 14:15. Iki!" }] }]));
+ok("Text conversation remembers earlier messages", sDeps.last.messages.some(m => typeof m.content === "string" && m.content.includes("šeštadienį")));
+ok("A booking by text is sent to the owner", sent.at(-1)?.text.includes("NEW BOOKING by text") && sent.at(-1).text.includes("Tomas") && sent.at(-1).payload.channel === "sms" && sr.out.includes("14:15"));
+sr = await text({ From: "+37061234567", To: "+37052000111", Body: "STOP" }, sDeps([]));
+ok("STOP and other carrier keywords get no AI reply", !sr.out.includes("<Message>"));
+sr = await text({ From: "+37061234567", To: "+37099999999", Body: "hi" }, sDeps([]));
+ok("A number that isn't set up gives a polite reply", sr.out.includes("isn't set up yet"));
+process.env.VOICE_SKIP_SIGNATURE = "";
+sr = await text({ From: "+1", To: "+37052000111", Body: "hi" }, sDeps([]));
+ok("Unsigned (non-Twilio) text webhooks are refused", sr.code === 403);
+process.env.VOICE_SKIP_SIGNATURE = "1";
+ok("Owner texts read clearly", ownerLine("Fade Lab", "web", "website visitor", "take_message", { name: "Ona", message: "Do you do beard dye?", urgent: false, callback_number: "+370600" }).includes("message on your website from Ona"));
+
+const wres = sres();
+await widget({ method: "GET", url: "/api/widget?id=barb01", headers: {} }, wres, { getBusiness: async id => (id === "barb01" ? barber : null) });
+ok("Website chat loads the business name and greeting", wres.code === 200 && JSON.parse(wres.out).company === "Fade Lab Barbers" && wres.headers["Access-Control-Allow-Origin"] === "*");
+const w2 = sres();
+await widget({ method: "POST", url: "/api/widget", headers: { "x-forwarded-for": "10.9.9.9" }, body: { business_id: "barb01", messages: [{ role: "assistant", content: "Hi!" }, { role: "user", content: "Can I leave a message for the owner? I'm Ona, +370600" }] } }, w2, { ...sDeps([
+  { stop_reason: "tool_use", content: [{ type: "tool_use", id: "m1", name: "take_message", input: { name: "Ona", message: "Call me back", urgent: false, callback_number: "+370600" } }] },
+  { stop_reason: "end_turn", content: [{ type: "text", text: "Done, the team will call you back." }] }]), getBusiness: async () => barber });
+ok("Website chat answers live and passes messages to the owner", w2.code === 200 && JSON.parse(w2.out).reply.includes("call you back") && sent.at(-1).payload.channel === "web" && sDeps.last.system[0].text.includes("chat on the business's website"));
+const w3 = sres();
+await widget({ method: "GET", url: "/api/widget?id=zzzz", headers: {} }, w3, { getBusiness: async () => null });
+ok("Website chat refuses unknown businesses", w3.code === 404);
+
 console.log = origLog;
 const failed = results.filter(x => !x).length;
 process.stdout.write(failed ? `\n${failed} API check(s) failed\n` : `\n✓ All ${results.length} API checks passed\n`);
