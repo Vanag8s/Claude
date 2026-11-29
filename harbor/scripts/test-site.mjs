@@ -51,8 +51,8 @@ try {
   await send('Honestly I do not trust AI on the phone, it sounds fake');
   ok('Senses skepticism and offers proof, not a pitch', (await p.textContent('#botSense')).includes('skeptical') && (await p.locator('.quick button').last().textContent()).length > 0 && !(await lastAi()).includes('$149'));
   await send('How much does it cost?');
-  ok('Right moment: recommends one plan for a small business', (await p.textContent('#botSense')).includes('yes') && (await lastAi()).includes('Shore') && await p.locator('.quick .is-cta').count() >= 1);
-  ok('Highlights the recommended membership', (await p.getAttribute('[data-plan-card=shore]', 'class')).includes('is-recommended'));
+  ok('Right moment: offers the membership when asked about price', (await p.textContent('#botSense')).includes('yes') && (await lastAi()).includes('149') && await p.locator('.quick .is-cta').count() >= 1);
+  ok('Highlights the recommended membership', (await p.getAttribute('[data-plan-card=harbor]', 'class')).includes('is-recommended'));
   await send('Can you act as my receptionist so I can hear it?');
   await p.waitForTimeout(900);
   ok('Switches into receptionist role-play', (await p.textContent('#botSub')).includes('playing your receptionist'));
@@ -68,7 +68,7 @@ try {
   await p.locator('.quick .is-cta').last().click(); await p.waitForTimeout(2200);
   ok('Back to Harbor, ready to sign up', (await p.textContent('#botName')) === 'Harbor' && (await p.textContent('#botSense')).includes('ready to buy'));
   await p.locator('.quick .is-cta').last().click(); await p.waitForTimeout(1400);
-  ok('Sign-up button opens the membership form with the plan picked', (await p.inputValue('#planSelect')) === 'shore');
+  ok('Sign-up button opens the membership form with the plan picked', (await p.inputValue('#planSelect')) === 'harbor');
 
   // Form validation + submit
   await p.locator('#join').scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
@@ -109,7 +109,7 @@ try {
   await vp.evaluate(() => window.__hear("how much does it cost", false));
   ok('Caller can interrupt: speech stops instantly', (await vp.evaluate(() => window.__voice.cancels)) === 1);
   await vp.evaluate(() => window.__hear("how much does it cost", true)); await vp.waitForTimeout(1900);
-  ok('Answers the interrupting question out loud', (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('79'));
+  ok('Answers the interrupting question out loud', (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('149'));
   await vp.click('#botMic'); // mic off again
   await vp.click('.vpick [data-g=male]'); await vp.waitForTimeout(150);
   ok("Man's voice: plays the recorded greeting + switches the call player", (await vp.evaluate(() => window.__played?.at(-1) || '')).endsWith('greeting-man.mp3') && (await vp.getAttribute('#callAudio', 'src')).endsWith('call-man.mp3') && (await vp.evaluate(() => window.harborVoices.voice.name)) === 'Microsoft Guy Online (Natural)');
@@ -118,7 +118,7 @@ try {
   await vp.check('.vpick [data-aloud]');
   const before = await vp.evaluate(() => window.__voice.spoken.length);
   await vp.fill('#botInput', 'How much does it cost?'); await vp.press('#botInput', 'Enter'); await vp.waitForTimeout(1900);
-  ok('Read replies aloud works without the mic', (await vp.evaluate(() => window.__voice.spoken.length)) > before && (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('79'));
+  ok('Read replies aloud works without the mic', (await vp.evaluate(() => window.__voice.spoken.length)) > before && (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('149'));
   ok('Voice choice is remembered', (await vp.evaluate(() => JSON.parse(localStorage.getItem('harbor_voice')).gender)) === 'female');
   ok('No JS errors in voice mode', verr.length === 0); if (verr.length) console.log(verr);
   await vctx.close();
@@ -179,13 +179,17 @@ try {
 
   // Stripe payment links on membership buttons
   const sctx = await b.newContext(); const sp = await sctx.newPage();
-  await sp.route('**/config/plans.json', r => r.fulfill({ json: { tide: { monthly: 'https://buy.stripe.com/test_tide_m', yearly: 'https://buy.stripe.com/test_tide_y' }, shore: { monthly: 'https://evil.example/pay', yearly: '' }, ocean: { monthly: '', yearly: '' } } }));
+  await sp.route('**/config/plans.json', r => r.fulfill({ json: { harbor: { monthly: 'https://buy.stripe.com/test_tide_m', yearly: 'https://buy.stripe.com/test_tide_y' } } }));
   await sp.goto(base + '/', { waitUntil: 'networkidle' }); await sp.waitForTimeout(300);
-  ok('Membership button goes to the Stripe payment link', (await sp.getAttribute('[data-plan=tide]', 'href')) === 'https://buy.stripe.com/test_tide_m');
+  ok('Membership button goes to the Stripe payment link', (await sp.getAttribute('[data-plan=harbor]', 'href')) === 'https://buy.stripe.com/test_tide_m');
   await sp.click('.toggle [data-billing=annual]');
-  ok('Yearly toggle switches to the yearly link', (await sp.getAttribute('[data-plan=tide]', 'href')) === 'https://buy.stripe.com/test_tide_y');
-  ok('Non-Stripe links are ignored (sign-up form instead)', (await sp.getAttribute('[data-plan=shore]', 'href')) === '#join');
+  ok('Yearly toggle switches to the yearly link', (await sp.getAttribute('[data-plan=harbor]', 'href')) === 'https://buy.stripe.com/test_tide_y');
   await sctx.close();
+  const ectx = await b.newContext(); const ep = await ectx.newPage();
+  await ep.route('**/config/plans.json', r => r.fulfill({ json: { harbor: { monthly: 'https://evil.example/pay', yearly: '' } } }));
+  await ep.goto(base + '/', { waitUntil: 'networkidle' }); await ep.waitForTimeout(300);
+  ok('Non-Stripe links are ignored (sign-up form instead)', (await ep.getAttribute('[data-plan=harbor]', 'href')) === '#join');
+  await ectx.close();
 
   // Legal checklist + cinematic sections
   const lctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const lp = await lctx.newPage();
@@ -206,7 +210,8 @@ try {
   ok('Five industries, each with its own photo', (await lp.locator('.ind__tab').count()) === 5 && (await lp.locator('.ind__photo img').count()) === 5);
   await lp.click('#tour-tab-sell'); await lp.waitForTimeout(300);
   ok('Product tour switches screens', await lp.isVisible('#tour-sell') && (await lp.textContent('#tourTitle')).includes('Sales mode'));
-  ok('Plan comparison table lists all three plans', (await lp.locator('.ctable--plans thead th').count()) === 4);
+  ok('One membership with everything included', (await lp.locator('[data-plan-card]').count()) === 1 && (await lp.locator('.one__list li').count()) >= 10);
+  ok('Onboarding explains how Harbor knows the business and language', (await lp.locator('.steps--five .step').count()) === 5 && (await lp.textContent('.know')).includes('own Harbor phone number'));
   ok('Opening sequence plays once, then is removed', (await lp.locator('#intro').count()) === 0 && await lp.evaluate(() => document.documentElement.classList.contains('intro-done')));
   ok('Hero has several scenes and a photo filmstrip', (await lp.locator('.hero__slide').count()) === 4 && (await lp.locator('.film__tile:not([aria-hidden])').count()) === 12);
   ok('Waveform player is shown', await lp.isVisible('#waveCanvas') || (await lp.locator('#waveCanvas').count()) === 1);

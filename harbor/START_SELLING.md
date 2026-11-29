@@ -19,7 +19,7 @@ Technical commands are in `GO_LIVE.md`.
 - Done when: you have your activity or company number and a bank account.
 
 **3. Set your prices.**
-- The site says Shore $149, Tide $349, Ocean $899. For Lithuania, consider about €99 / €249 / €599 (Agnė is cheaper but only takes messages).
+- The site has one membership: €149/month, everything included. (Agnė is cheaper but only takes messages.)
 - Check your cost per customer: roughly €40–€150 a month (calls, AI, texts). Your price must stay at least 3× that.
 - Done when: you've written down 3 prices. Tell Claude to change the site to them, and to euros.
 
@@ -71,9 +71,9 @@ Technical commands are in `GO_LIVE.md`.
 - Done when: sending the sign-up form on your site emails you.
 
 **10. Turn on payments.**
-- Stripe → Product catalog: create Shore, Tide and Ocean as monthly subscriptions → Payment Links → copy the three links into `config/plans.json` → push.
+- Stripe → Product catalog: create "Harbor membership" with a monthly (€149) and a yearly (€1,490) price → Payment Links → copy the two links into `config/plans.json` → push.
 - Turn on Stripe's customer portal, so members can cancel by themselves.
-- Done when: clicking "Join Tide" opens Stripe checkout, and a test-mode payment succeeds.
+- Done when: clicking "Start my membership" opens Stripe checkout, and a test-mode payment succeeds.
 
 ---
 
@@ -149,4 +149,4 @@ Fix anything that feels off with Claude before showing it to anyone.
 ### Monthly costs at the start
 - Fixed: Fly about €5, plus a domain of about €1/month.
 - Per customer: Twilio number €1–€3, call minutes, AI (about €0.15–0.25 per 3-minute call) and texts.
-- 10 customers on Tide (€249) = €2,490/month revenue, against roughly €400–€900 in costs.
+- 10 members at €149 = €1,490/month revenue, against roughly €400–€900 in costs.

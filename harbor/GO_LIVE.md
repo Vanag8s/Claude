@@ -52,7 +52,7 @@ fly deploy
 For the website's "Call me" demo, also add `DEMO_FROM_NUMBER`, `LIVE_VOICE_URL` and `DEMO_ALLOWED_PREFIXES` to Vercel (see `VOICE_SETUP.md`).
 
 ## 6. Take payments (Stripe)
-1. stripe.com → **Product catalog → Add product**: Shore $149/mo, Tide $349/mo, Ocean $899/mo (plus yearly prices if you want them).
+1. stripe.com → **Product catalog → Add product**: "Harbor membership" with two prices: €149/month and €1,490/year.
 2. **Payment Links → New** for each one, then paste the links into `config/plans.json`.
 3. Redeploy. The membership buttons now go straight to checkout.
 

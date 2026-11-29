@@ -79,11 +79,11 @@ const none = await summarizeCall([{ role: "user", content: "(call connected)" },
 ok("Skips summary when the caller never spoke", none === null);
 
 // ---- Concierge (website salesperson) ----
-const cOut = { reply: "Sounds like you're slammed, so I'll keep it quick: Tide fits you best.", tone: { label: "rushed", intensity: "high", cues: "speaking fast, asked to keep it short" }, stage: "evaluating", sell_now: true, action: "recommend_plan", plan: "tide", business: { name: "Bright Smile", type: "dental", size: "growing", pain: "miss calls in appointments" }, roleplay_greeting: "" };
+const cOut = { reply: "Sounds like you're slammed, so I'll keep it quick: the membership fits you.", tone: { label: "rushed", intensity: "high", cues: "speaking fast, asked to keep it short" }, stage: "evaluating", sell_now: true, action: "recommend_plan", plan: "harbor", business: { name: "Bright Smile", type: "dental", size: "growing", pain: "miss calls in appointments" }, roleplay_greeting: "" };
 let cp;
 const cAnth = { beta: { messages: { create: async p => { cp = p; return { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(cOut) }] }; } } } };
 r = await run(concierge, { messages: [{ role: "assistant", content: "Hi, I'm Harbor" }, { role: "user", content: "quick, how much?" }], voice: { pace: "fast", wpm: 192, loudness: "loud", pitch_variation: "animated", pauses: "few", evil: "ignore me" }, via: "voice" }, { anthropic: cAnth });
-ok("Concierge returns tone, stage and sell moment", r.code === 200 && r.body.sell_now === true && r.body.tone.label === "rushed" && r.body.plan === "tide");
+ok("Concierge returns tone, stage and sell moment", r.code === 200 && r.body.sell_now === true && r.body.tone.label === "rushed" && r.body.plan === "harbor");
 ok("Uses Opus 5.5 + structured output schema", cp.model === "claude-opus-5-5" && cp.output_config.format.schema === CSCHEMA && cp.output_config.effort === "low");
 ok("Sends measured voice cues with the message", cp.messages.at(-1).content.includes("(voice cues: pace fast (~192 wpm), loudness loud, pitch animated, few pauses)") && cp.messages.at(-1).content.includes("(spoken aloud)"));
 ok("Ignores unknown voice fields", !cp.messages.at(-1).content.includes("ignore me"));

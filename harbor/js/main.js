@@ -141,7 +141,7 @@
     const recovered = lostMonthly * 0.5;
     $('#lost').textContent = fmt(lostMonthly);
     $('#recovered').textContent = fmt(recovered);
-    $('#multiple').textContent = (recovered / 199).toFixed(1) + '×';
+    $('#multiple').textContent = (recovered / 149).toFixed(1) + '×';
   };
   ids.forEach(id => $('#' + id).addEventListener('input', roi)); roi();
   let roiTracked = false;
@@ -153,6 +153,8 @@
     $$('.toggle button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     const k = b.dataset.billing === 'annual' ? 'a' : 'm';
     $$('.plan__price b').forEach(p => (p.textContent = '€' + (+p.dataset[k]).toLocaleString('en-US')));
+    const bn = $('#billNote'); if (bn) bn.textContent = k === 'a' ? '400 calls a month included, then €0.30 per call. €1,490 billed yearly (2 months free).' : '400 calls a month included, then €0.30 per call. Billed monthly.';
+    const ps = $('#planSelect'); if (ps) ps.value = k === 'a' ? 'harbor-yearly' : 'harbor';
   }));
   /* ---------- Payment links (Stripe) ---------- */
   let billing = 'monthly', links = null;
@@ -166,7 +168,7 @@
   };
   fetch('/config/plans.json').then(r => (r.ok ? r.json() : null)).then(j => { links = j; applyLinks(); }).catch(() => {});
   $$('.toggle button').forEach(b => b.addEventListener('click', () => { billing = b.dataset.billing === 'annual' ? 'yearly' : 'monthly'; applyLinks(); }));
-  $$('[data-plan]').forEach(a => a.addEventListener('click', () => { $('#planField').value = a.dataset.plan; const sel = $('#planSelect'); if (sel) sel.value = a.dataset.plan; }));
+  $$('[data-plan]').forEach(a => a.addEventListener('click', () => { $('#planField').value = a.dataset.plan; const sel = $('#planSelect'); if (sel) sel.value = billing === 'yearly' ? 'harbor-yearly' : 'harbor'; }));
 
   /* ---------- Lead form: validation + submit ---------- */
   const form = $('#leadForm');

@@ -12,9 +12,7 @@
   if (!log) return;
 
   const PLANS = {
-    shore: { name: 'Shore', price: 79, for: 'small & solo businesses' },
-    tide: { name: 'Tide', price: 199, for: 'growing businesses' },
-    ocean: { name: 'Ocean', price: 449, for: 'big teams & multiple locations' },
+    harbor: { name: 'Harbor membership', price: 149, for: 'every business, everything included' },
   };
   const SAMPLE = {
     company: 'Riverside Plumbing',
@@ -114,14 +112,12 @@
     switch (r.action) {
       case 'show_plans':
         return quick([
-          { label: `Shore · €79`, run: () => handle('Tell me about Shore') },
-          { label: `Tide · €199`, run: () => handle('Tell me about Tide') },
-          { label: `Ocean · €449`, run: () => handle('Tell me about Ocean') },
-          { label: 'Compare all', run: () => goTo('membership') },
+          { label: `Start membership · €149`, cta: true, run: () => startMembership('harbor') },
+          { label: "See what's included", run: () => goTo('membership') },
         ]);
       case 'recommend_plan':
         return quick([
-          { label: `Start ${PLANS[plan || 'tide'].name} membership`, cta: true, run: () => startMembership(plan || 'tide') },
+          { label: `Start ${PLANS[plan || 'harbor'].name.replace(' membership', '')} membership`, cta: true, run: () => startMembership(plan || 'harbor') },
           { label: '🎭 Hear it as my receptionist', run: () => handle('Can you act as my receptionist so I can hear it?') },
         ]);
       case 'start_membership':
@@ -181,7 +177,7 @@
     if (/(small|tiny|little)/.test(s)) return 'small';
     return null;
   }
-  const planFor = size => (size === 'large' ? 'ocean' : size === 'growing' ? 'tide' : size ? 'shore' : 'tide');
+  const planFor = () => 'harbor';
   function localConcierge(q, v) {
     const s = q.toLowerCase();
     const tone = senseLocally(q, v);
@@ -202,21 +198,21 @@
     }
     if (/(sign me up|sign up|get started|start (my )?membership|join|let'?s do it|i'?m in|buy|subscribe)/.test(s)) {
       r.stage = 'ready_to_buy'; r.sell_now = true; r.action = 'start_membership'; r.plan = plan;
-      r.reply = `Wonderful, welcome aboard! I'd start you on ${PLANS[plan].name} at €${PLANS[plan].price} a month. If it doesn't catch 30 calls you'd have missed in your first 30 days, the month's free. The sign-up takes a minute.`;
+      r.reply = `Wonderful, welcome aboard! It's one membership, €${PLANS[plan].price} a month with everything included. If it doesn't catch 30 calls you'd have missed in your first 30 days, the month's free. The sign-up takes a minute.`;
       return r;
     }
-    const askedAbout = s.match(/tell me about (shore|tide|ocean)/);
+    const askedAbout = s.match(/tell me about (harbor)/);
     if (askedAbout) {
       const p = PLANS[askedAbout[1]]; r.stage = 'evaluating'; r.sell_now = true; r.action = 'recommend_plan'; r.plan = askedAbout[1];
       r.reply = `${p.name} is €${p.price} a month, made for ${p.for}. No contract, set up for you in 48 hours, and the first month's free if it doesn't pay off.`;
       return r;
     }
     if (/(price|cost|how much|pricing|expensive|cheap|afford|per month|plans?\b)/.test(s)) {
-      r.stage = 'evaluating'; r.sell_now = true; r.plan = b.size !== 'unknown' ? plan : 'none';
+      r.stage = 'evaluating'; r.sell_now = true; r.plan = 'harbor';
       r.action = r.plan !== 'none' ? 'recommend_plan' : 'show_plans';
       r.reply = tone.label === 'rushed'
-        ? `From €79 a month. ${r.plan !== 'none' ? `For you, ${PLANS[plan].name} at €${PLANS[plan].price}.` : 'Three sizes, no contract.'}`
-        : `It's a monthly membership with no contract: Shore €79 for small businesses, Tide €199 for growing ones, and Ocean €449 for big teams.${r.plan !== 'none' ? ` From what you've told me, ${PLANS[plan].name} fits best.` : ' How many people answer your phones today?'}`;
+        ? `€149 a month, everything included, no contract.`
+        : `It's one membership, €149 a month with everything included: 24/7 answering, bookings, languages, Sales mode and personal setup. 400 calls a month are included and there's no contract.${r.plan !== 'none' ? '' : ' How many calls do you get in a week?'}`;
       return r;
     }
     if (tone.label === 'skeptical' || /(robot|sound(s)? (real|human|natural)|ai on the phone)/.test(s)) {
@@ -238,7 +234,7 @@
       r.stage = 'interested'; r.business = { ...b };
       if (turn >= 1) { r.sell_now = true; r.action = 'recommend_plan'; r.plan = plan; }
       r.reply = r.sell_now
-        ? `That's exactly what I'm for. Every one of those calls would get answered, booked and texted to you. For a ${b.type || 'business'} your size I'd suggest ${PLANS[plan].name}, and if I don't catch 30 calls you'd have missed in 30 days, the first month's free.`
+        ? `That's exactly what I'm for. Every one of those calls would get answered, booked and texted to you. It's one membership at €${PLANS[plan].price} a month with everything included, and if I don't catch 30 calls you'd have missed in 30 days, the first month's free.`
         : `That's exactly what I'm for: every one of those calls would get answered and booked, and you'd get a text with the details. Roughly how many calls a week do you think slip through?`;
       return r;
     }

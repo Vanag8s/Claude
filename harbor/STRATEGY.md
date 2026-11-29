@@ -8,8 +8,8 @@ Sources: Smith.ai, Goodcall and My AI Front Desk (their public sites, read in th
 
 | What they do | What it tells you |
 |---|---|
-| Entry plans start around **$79/month** (Goodcall, My AI Front Desk). | €79 is the price owners expect. Charge much more and you have to justify it. Charge much less and you look cheap. |
-| Smith.ai sells **per call**, with a small free allowance. | Owners like knowing what one call costs. Harbor's "€0.40 per extra call" covers that. |
+| Entry plans start around **$79/month** (Goodcall, My AI Front Desk), but the cheap tiers leave out bookings, languages or transfers. | Harbor charges more (€149) and justifies it by including everything, plus setup done for you. |
+| Smith.ai sells **per call**, with a small free allowance. | Owners like knowing what one call costs. Harbor's "€0.30 per extra call" covers that. |
 | The value pitch is always the **cost of a missed call** vs. **a receptionist's salary**, never "AI". | Sell the result (calls answered, jobs booked), not the technology. |
 | Every site lets you **hear it** (a demo call, recordings or a phone number). | A demo number is the most important sales tool you can have. |
 | **Industry pages** (dentists, HVAC, law, real estate…). | Owners want proof that it understands *their* calls. Harbor now has 19 of these pages plus a directory of 57 business types. |
@@ -22,17 +22,20 @@ Sources: Smith.ai, Goodcall and My AI Front Desk (their public sites, read in th
 - **Leisure and hospitality** (waterparks, hotels, gyms), which the US players mostly ignore.
 - **Honesty**: Harbor always says it's an AI and never makes up reviews. In the EU, the AI Act makes this a selling point.
 
-## 2. Pricing (now live on the site)
+## 2. Pricing: one membership (now live on the site)
 
-| Plan | Price | Calls / month | For |
-|---|---|---|---|
-| Shore | €79 | 150 | solo and small businesses |
-| Tide | €199 | 400 | growing teams (most popular) |
-| Ocean | €449 | 1,200 | multiple locations, CRM |
+**Harbor membership: €149/month excluding VAT**, or €1,490/year (2 months free).
+- Everything included: 24/7 answering, bookings, the caller's language, Sales mode, urgent-call transfer, VIP numbers, text summaries, missed-call text-back, woman or man voice, calendar and CRM sync, personal setup, free changes.
+- 400 calls a month included, then €0.30 per call.
+- Each extra location costs €99/month (its own number and rules).
 
-Extra calls cost €0.40 each, and yearly billing gets 2 months free. All prices exclude VAT.
+**Why one plan instead of three:**
+- With three tiers, owners compare and hesitate. With one, the only question is "yes or no", which makes the decision faster.
+- Every member gets the full product, so every customer is a good example of Harbor working.
+- It's simpler to explain on a cold call: "€149 a month, everything included, no contract."
+- The risk is a very busy business using lots of calls. The 400-call limit and €0.30 per extra call cover your costs, and the €99 per extra location handles multi-site businesses.
 
-What it costs you to run, roughly: voice minutes and phone numbers (Twilio), plus AI (Haiku 5.5 by default, so each call costs cents). At 150 calls a month, Shore should leave you most of the €79 as gross margin. **Check this yourself with the Twilio and Anthropic pricing pages and your first real customer's call log before you scale.**
+**Your costs per call** (Twilio voice minutes plus AI on Haiku 5.5) should be well under €0.30, so 400 calls fit comfortably inside €149. Check this against your first real customer's bill before you scale.
 
 A setup fee (€99–€299 one-off, waived on yearly plans) is common in the EU and pays for your setup time. Add it once you have 3–5 happy customers.
 
@@ -81,3 +84,14 @@ For each niche: use the matching industry page as your landing page, record one 
 **The Harbor promise:** 30 calls caught or the first month is free. Hear it before you pay. No contract. You stay in control.
 
 Say these in this order on every sales call: their problem (missed calls), then the promise, then let them hear it, then the price.
+
+## 7. What happens when a business signs up (how Harbor knows who it works for)
+
+1. **The owner fills in the form**: business name, website, the languages customers speak. No payment yet.
+2. **You create their profile** on the member setup page (`/setup.html`): paste their website, and Harbor drafts services, prices, hours and rules. You check it with them.
+3. **You buy them their own Twilio number** and put it in the profile's "Harbor number" field. That number is how Harbor knows whose call it is: a call to that number loads only that business's name, facts, rules, voice and language.
+4. **A 20-minute welcome call** to set what counts as urgent, who gets transferred, woman or man voice, and the main language. Harbor replies in other languages automatically.
+5. **They test-call their number.** Fix anything the same day.
+6. **They forward their calls** (busy, no answer, or always) to the Harbor number, and take payment through Stripe. They're live.
+
+They don't have to text anything. They can change things any time in plain words on their member page, or by messaging you.

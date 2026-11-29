@@ -14,6 +14,8 @@ export default async function handler(req, res) {
     phone: String(b.phone || "").trim().slice(0, 40),
     trade: String(b.trade || "").trim().slice(0, 60),
     plan: String(b.plan || "").trim().slice(0, 20),
+    site: String(b.site || "").trim().slice(0, 200),
+    languages: String(b.languages || "").trim().slice(0, 120),
     consent: b.consent === "on" || b.consent === true,
     received_at: new Date().toISOString(),
   };
@@ -27,7 +29,7 @@ export default async function handler(req, res) {
     const r = await fetch(hook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: `New Harbor audit request: ${lead.name} (${lead.company}, ${lead.trade}) ${lead.email} ${lead.phone}`, ...lead }),
+      body: JSON.stringify({ text: `New Harbor member: ${lead.name} (${lead.company}, ${lead.trade}) ${lead.email} ${lead.phone} ${lead.site} [${lead.languages}]`, ...lead }),
     });
     if (!r.ok) throw new Error(String(r.status));
     return res.status(200).json({ ok: true });

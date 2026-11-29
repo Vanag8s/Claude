@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/cinematic.css">
-  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/bright.css">
 
   <script type="application/ld+json">
   {
@@ -43,10 +43,8 @@
       {"@type": "Organization", "name": "Harbor", "url": "https://harbor-ai.example/", "logo": "https://harbor-ai.example/assets/icon-512.png"},
       {"@type": "Service", "name": "Harbor AI Receptionist Membership", "serviceType": "AI phone receptionist",
        "offers": [
-         {"@type": "Offer", "name": "Shore", "price": "79", "priceCurrency": "EUR"},
-         {"@type": "Offer", "name": "Tide", "price": "199", "priceCurrency": "EUR"},
-         {"@type": "Offer", "name": "Ocean", "price": "449", "priceCurrency": "EUR"}
-       ]},
+        {"@type": "Offer", "name": "Harbor membership", "price": "149", "priceCurrency": "EUR"}
+      ]},
       {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": "Will callers know they're talking to AI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Harbor introduces itself as your virtual assistant. It sounds warm and natural, but it never pretends to be a person."}},
         {"@type": "Question", "name": "How long does setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Most businesses are live within 48 hours. We set it up for you from your website and a short call."}},
@@ -97,7 +95,7 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero hero--dark on-dark" aria-labelledby="hero-title">
+    <section class="hero hero--dark hero--bright" aria-labelledby="hero-title">
       <div class="hero__photo" aria-hidden="true">
         <div class="hero__slides" data-parallax="0.18">
           <img class="hero__slide is-on" src="/assets/photos/hero.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async" onerror="this.remove()">
@@ -114,7 +112,7 @@
           <p class="lead reveal">Harbor picks up when you can't, books the appointment, and texts you who called. Your customers get a friendly voice instead of voicemail. You get the job.</p>
           <div class="hero__ctas reveal">
             <a href="#talk" class="btn btn--primary btn--lg" data-track="hero_start">Hear Harbor answer</a>
-            <a href="#membership" class="btn btn--ghost btn--lg" data-track="hero_features">Pricing from €79/mo</a>
+            <a href="#membership" class="btn btn--ghost btn--lg" data-track="hero_features">€149/mo, all included</a>
           </div>
           <p class="hero__scene reveal" aria-hidden="true"><i></i><span id="heroScene">Answering for the coast, 9:47 PM</span></p>
           <ul class="hero__facts reveal" aria-label="Key facts">
@@ -376,7 +374,7 @@
               <button class="btn btn--primary" type="submit" data-track="demo_call_request">Call me</button>
             </div>
             <div class="hp" aria-hidden="true"><label for="callWebsite">Website</label><input id="callWebsite" name="website" tabindex="-1" autocomplete="off"></div>
-            <label class="consent consent--sm"><input type="checkbox" name="consent" id="callConsent" required> Yes, Harbor may call this number once for a demo.</label>
+            <label class="consent consent--sm"><input type="checkbox" name="consent" id="callConsent" required><span>Yes, Harbor may call this number once for a demo.</span></label>
             <p class="callme__msg" id="callMsg" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -406,12 +404,15 @@
     <section class="section how" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <p class="eyebrow reveal">How it works</p>
-        <h2 id="how-title" class="split">Set up in an afternoon.<br><em>Then forget it's there.</em></h2>
-        <ol class="steps">
-          <li class="step reveal"><span class="step__n">01</span><h3>Tell us about you</h3><p>Paste your website and have a short chat with us. Harbor learns your services, prices, hours and how you like calls handled.</p></li>
-          <li class="step reveal"><span class="step__n">02</span><h3>Forward your calls</h3><p>Keep your number. Send overflow, after-hours or all calls to Harbor. It takes two minutes with any phone carrier.</p></li>
-          <li class="step reveal"><span class="step__n">03</span><h3>Wake up to bookings</h3><p>Harbor answers, books, transfers anything urgent to you, and texts you a short summary after every call.</p></li>
-        </ol>
+        <h2 id="how-title" class="split">From sign-up to your first call<br><em>in 48 hours.</em></h2>
+        <p class="lead reveal">You run your business. We do the setup. Here's exactly what happens after you join.</p>
+        <ol class="steps steps--five"><li class="step reveal"><span class="step__n">01</span><h3>Join in two minutes</h3><p>Fill in the short form: your business, your website and the languages your customers speak. No payment yet.</p></li><li class="step reveal"><span class="step__n">02</span><h3>We learn your business</h3><p>Harbor reads your website: services, prices, opening hours, staff, address. Nothing for you to type up.</p></li><li class="step reveal"><span class="step__n">03</span><h3>A 20-minute welcome call</h3><p>We go through your rules together: what to book, what counts as urgent, who gets the call, woman or man voice.</p></li><li class="step reveal"><span class="step__n">04</span><h3>You call it and test it</h3><p>You get your own Harbor number. Call it, try to trip it up, tell us what to change. We fix it the same day.</p></li><li class="step reveal"><span class="step__n">05</span><h3>Switch it on</h3><p>Forward your calls to Harbor (a two-minute code on your phone) when you're busy, after hours, or always. You're live.</p></li></ol>
+        <div class="know">
+          <article class="know__item reveal"><h3>How does Harbor know it's your business?</h3><p>Every member gets their own Harbor phone number. When a call comes in, Harbor sees which number was dialled and loads <b>your</b> name, services, prices, rules and voice. A barbershop's calls never get a dentist's answers.</p></article>
+          <article class="know__item reveal"><h3>What language does it speak?</h3><p>You pick your main language, for example Lithuanian. Harbor greets callers in it, and if a caller speaks English, Russian, Polish or another language, it switches and replies in theirs.</p></article>
+          <article class="know__item reveal"><h3>Do I keep my number?</h3><p>Yes. Your customers call the number they already know. Your phone forwards to Harbor when you don't pick up, after hours, or always. You decide.</p></article>
+          <article class="know__item reveal"><h3>How do I change what it says?</h3><p>Write it in plain words in your member page (“we're closed on 24 December”) or just message us. Harbor uses it from the next call.</p></article>
+        </div>
       </div>
     </section>
 
@@ -527,7 +528,7 @@
           <div class="roi__out" id="roiOut" aria-live="polite">
             <div><small>Slipping away each month</small><b id="lost">€0</b></div>
             <div><small>Harbor wins back (est.)</small><b id="recovered" class="glow">€0</b></div>
-            <div><small>Return on Tide membership</small><b id="multiple">0×</b></div>
+            <div><small>Return on your membership</small><b id="multiple">0×</b></div>
           </div>
         </form>
       </div>
@@ -542,7 +543,7 @@
           <table class="ctable">
             <thead><tr><th scope="col"></th><th scope="col" class="hl">Harbor</th><th scope="col">Voicemail</th><th scope="col">Answering service</th><th scope="col">Message-taking AI</th><th scope="col">Hiring a receptionist</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Monthly cost</th><td class="hl">from €79</td><td>€0</td><td>€300–€1,000+</td><td>€50–€200</td><td>€2,000+ in wages</td></tr>
+              <tr><th scope="row">Monthly cost</th><td class="hl">€149, all in</td><td>€0</td><td>€300–€1,000+</td><td>€50–€200</td><td>€2,000+ in wages</td></tr>
               <tr><th scope="row">Answers 24/7, instantly</th><td class="hl">✓</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td></tr>
               <tr><th scope="row">Books the appointment</th><td class="hl">✓</td><td>✗</td><td>Sometimes</td><td>✗ takes a message</td><td>✓</td></tr>
               <tr><th scope="row">Knows your prices &amp; services</th><td class="hl">✓</td><td>✗</td><td>Script only</td><td>Partly</td><td>✓</td></tr>
@@ -570,7 +571,7 @@
 
 
     <!-- THE HARBOR PROMISE -->
-    <section class="promise on-dark" aria-labelledby="promise-title">
+    <section class="promise" aria-labelledby="promise-title">
       <div class="wrap promise__grid">
         <div>
           <p class="eyebrow reveal">The Harbor promise</p>
@@ -588,54 +589,40 @@
     <!-- MEMBERSHIP -->
     <section class="section pricing" id="membership" aria-labelledby="pricing-title">
       <div class="wrap">
-        <p class="eyebrow reveal">Membership</p>
-        <h2 id="pricing-title" class="split">Simple monthly pricing.<br><em>Cancel any time.</em></h2>
+        <p class="eyebrow reveal">Pricing</p>
+        <h2 id="pricing-title" class="split">One plan. Everything included.<br><em>Cancel any time.</em></h2>
         <div class="toggle reveal" role="group" aria-label="Billing period">
           <button type="button" class="is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
           <button type="button" data-billing="annual" aria-pressed="false">Yearly <small>2 months free</small></button>
         </div>
-        <div class="plans">
-          <article class="plan reveal" data-plan-card="shore">
-            <h3>Shore</h3><p class="plan__for">Small &amp; solo businesses</p>
-            <p class="plan__price"><b data-m="79" data-a="66">€79</b>/month<small class="vat">excl. VAT</small></p>
-            <ul><li>Up to 150 calls a month</li><li>Natural-voice answering, 24/7</li><li>Messages &amp; bookings</li><li>Missed-call text-back</li><li>Summary after every call</li></ul>
-            <a href="#join" class="btn btn--ghost" data-plan="shore" data-track="plan_shore">Join Shore</a>
+        <div class="one reveal">
+          <article class="one__card plan" data-plan-card="harbor">
+            <span class="plan__tag">Everything included</span>
+            <h3>Harbor membership</h3>
+            <p class="plan__for">One plan for every business. No tiers, no add-ons.</p>
+            <p class="plan__price"><b data-m="149" data-a="124">€149</b>/month<small class="vat">excl. VAT</small></p>
+            <p class="one__note" id="billNote">400 calls a month included, then €0.30 per call. Billed monthly.</p>
+            <a href="#join" class="btn btn--primary btn--lg btn--block" data-plan="harbor" data-track="plan_harbor">Start my membership</a>
+            <p class="one__small">No payment until you've heard your Harbor. Cancel any time.</p>
           </article>
-          <article class="plan plan--hot reveal" data-plan-card="tide">
-            <span class="plan__tag">Most popular</span>
-            <h3>Tide</h3><p class="plan__for">Growing businesses</p>
-            <p class="plan__price"><b data-m="199" data-a="166">€199</b>/month<small class="vat">excl. VAT</small></p>
-            <ul><li>Up to 400 calls a month</li><li>Everything in Shore</li><li>Live transfer of urgent calls</li><li>Calendar &amp; booking-tool sync</li><li>Multiple languages</li><li>VIP numbers ring you directly</li></ul>
-            <a href="#join" class="btn btn--primary" data-plan="tide" data-track="plan_tide">Join Tide</a>
-          </article>
-          <article class="plan reveal" data-plan-card="ocean">
-            <h3>Ocean</h3><p class="plan__for">Big teams &amp; multiple locations</p>
-            <p class="plan__price"><b data-m="449" data-a="374">€449</b>/month<small class="vat">excl. VAT</small></p>
-            <ul><li>Up to 1,200 calls a month</li><li>Everything in Tide</li><li>Multiple locations &amp; numbers</li><li>CRM integrations</li><li>Custom voice &amp; scripts</li><li>A dedicated success manager</li></ul>
-            <a href="#join" class="btn btn--ghost" data-plan="ocean" data-track="plan_ocean">Join Ocean</a>
-          </article>
-        </div>
-        <details class="plancompare reveal">
-          <summary>Compare all features</summary>
-          <div class="table-wrap" role="region" aria-label="Plan comparison" tabindex="0">
-            <table class="ctable ctable--plans">
-              <thead><tr><th scope="col">Feature</th><th scope="col">Shore</th><th scope="col" class="hl">Tide</th><th scope="col">Ocean</th></tr></thead>
-              <tbody><tr><th scope="row">Calls included each month</th><td>150</td><td class="hl">400</td><td>1,200</td></tr><tr><th scope="row">Natural-voice answering, 24/7</th><td><span class="yes" aria-label="Included">✓</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Bookings and messages</th><td><span class="yes" aria-label="Included">✓</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Missed-call text-back</th><td><span class="yes" aria-label="Included">✓</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Summary after every call</th><td><span class="yes" aria-label="Included">✓</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Live transfer of urgent calls</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Calendar and booking-tool sync (Zapier or Make)</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Multiple languages</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">VIP numbers ring you directly</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="yes" aria-label="Included">✓</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Multiple locations and numbers</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">CRM integrations</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Custom voice and scripts</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr><tr><th scope="row">Dedicated success manager</th><td><span class="no" aria-label="Not included">–</span></td><td class="hl"><span class="no" aria-label="Not included">–</span></td><td><span class="yes" aria-label="Included">✓</span></td></tr></tbody>
-            </table>
+          <div class="one__list">
+            <h3>What you get</h3>
+            <ul class="checks"><li>Answers every call 24/7 in a natural voice</li><li>Books appointments into your calendar</li><li>Replies in the caller's language</li><li>Sells your offers with Sales mode</li><li>Senses mood and puts urgent calls through to you</li><li>Text summary after every call</li><li>Texts back callers who hang up</li><li>VIP numbers ring straight through</li><li>Woman or man voice, your choice</li><li>Calendar, booking-tool and CRM sync</li><li>Personal setup and test call</li><li>Changes any time, free</li></ul>
+            <p class="one__loc">More than one location? Each extra location is <b>€99/month</b> with its own number and rules.</p>
           </div>
-        </details>
+        </div>
         <div class="guarantee reveal">
           <div class="guarantee__seal" aria-hidden="true">30<small>DAYS</small></div>
           <div>
             <h3>The "pays off or it's free" promise</h3>
-            <p>If Harbor doesn't catch at least <strong>30 calls you would have missed</strong> in your first 30 days, your first month is on us. No contracts, cancel any time, and setup is included. <a href="/legal/refunds.html">See the exact conditions</a>.</p>
+            <p>If Harbor doesn't catch at least <strong>30 calls you would have missed</strong> in your first 30 days, your first month is on us. No contract, cancel any time, and setup is included. <a href="/legal/refunds.html">See the exact conditions</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- TRUST -->
-    <section class="section trust on-dark band" aria-labelledby="trust-title">
+    <section class="section trust trust--light" aria-labelledby="trust-title">
       <div class="wrap">
         <p class="eyebrow reveal">Built to be trusted</p>
         <h2 id="trust-title" class="split">Your callers, your data,<br><em>your rules.</em></h2>
@@ -658,7 +645,7 @@
         <div class="faq__list">
           <details class="reveal"><summary>Does it really sound like a person?</summary><p>It sounds warm and natural, replies almost instantly, and stops talking the moment the caller does, just like a person would. It always says it's a virtual assistant. Try it above: talk to it, or have it call you.</p></details>
           <details class="reveal"><summary>Can it really tell my mood?</summary><p>On calls, Harbor picks up on how people sound from what they say and how they say it: rushed, worried, annoyed or chatty. It adapts, keeping things short, slowing down, or putting them through to you. In the website demo you can switch on "Show what Harbor senses" and watch it work.</p></details>
-          <details class="reveal"><summary>Who is Harbor for?</summary><p>Any business that misses calls: solo trades and salons, clinics and offices, and multi-location teams. Shore suits small businesses, Tide growing ones, and Ocean big teams.</p></details>
+          <details class="reveal"><summary>Who is Harbor for?</summary><p>Any business that misses calls: solo trades and salons, clinics and offices, and multi-location teams. There is one membership with everything included, so a one-chair barbershop and a busy clinic get the same Harbor.</p></details>
           <details class="reveal"><summary>How long does setup take?</summary><p>Usually under 48 hours. We build your Harbor from your website and a short call, test it with you, and then you forward your calls.</p></details>
           <details class="reveal"><summary>Do I need to change my phone number?</summary><p>No. Keep your number and forward calls to Harbor: all of them, only when you're busy, or only after hours.</p></details>
           <details class="reveal"><summary>What if it doesn't work for us?</summary><p>If Harbor doesn't catch at least 30 calls you would have missed in your first 30 days, the first month is free. There's no contract, so cancel any time.</p></details>
@@ -690,18 +677,16 @@
           <p class="eyebrow reveal">Become a member</p>
           <h2 id="join-title" class="split">Start answering<br><em>every call this week.</em></h2>
           <p class="lead reveal">Tell us a little about your business. We'll set up your Harbor, test it with you, and have it answering your calls within 48 hours. You only pay once you've heard it and you're happy.</p>
-          <ul class="checks reveal"><li>Personal setup from your website</li><li>A test call together before going live</li><li>Help forwarding your number</li><li>Pays off in 30 days, or the month is free</li></ul>
+          <ul class="checks reveal"><li>We build it from your website</li><li>Your own Harbor number to test</li><li>Help forwarding your calls</li><li>30 calls caught, or the first month is free</li></ul>
           <p class="book__alt reveal">Already a member? <a href="/setup.html">Set up and test your Harbor →</a></p>
           <p class="book__alt reveal">Not ready yet? <a href="#talk">Talk to Harbor</a> first. It's honest about whether it's a fit.</p>
         </div>
         <form class="leadform reveal" id="leadForm" novalidate>
           <div class="field">
-            <label for="planSelect">Membership</label>
+            <label for="planSelect">Billing</label>
             <select id="planSelect" name="plan">
-              <option value="tide">Tide · €199/month (growing businesses)</option>
-              <option value="shore">Shore · €79/month (small &amp; solo)</option>
-              <option value="ocean">Ocean · €449/month (big teams)</option>
-              <option value="unsure">Not sure yet, help me choose</option>
+              <option value="harbor">Monthly · €149/month</option>
+              <option value="harbor-yearly">Yearly · €1,490/year (2 months free)</option>
             </select>
           </div>
           <input type="hidden" name="plan_click" id="planField" value="">
@@ -735,14 +720,24 @@
             </select>
             <span class="err" aria-live="polite"></span>
           </div>
+          <div class="row">
+            <div class="field">
+              <label for="site">Your website <small>(optional)</small></label>
+              <input id="site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.lt">
+            </div>
+            <div class="field">
+              <label for="langs">Languages your customers speak</label>
+              <input id="langs" name="languages" type="text" placeholder="Lithuanian, English" value="Lithuanian, English">
+            </div>
+          </div>
           <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-          <label class="consent"><input type="checkbox" name="consent" id="consentBox" required> I agree to be contacted about my membership and accept the <a href="/legal/privacy.html">Privacy Policy</a>.</label>
+          <label class="consent"><input type="checkbox" name="consent" id="consentBox" required><span>I agree to be contacted about my membership and accept the <a href="/legal/privacy.html">Privacy Policy</a>.</span></label>
           <span class="err" id="consentErr" aria-live="polite"></span>
           <button class="btn btn--primary btn--lg btn--block" type="submit" data-track="form_submit">Start my membership</button>
           <p class="formnote">No payment today. We reply within one business day.</p>
           <div class="formdone" id="formDone" hidden role="status">
-            <b>Welcome aboard.</b>
-            <p>We'll be in touch within one business day to build your Harbor and set up a test call.</p>
+            <b>Welcome to Harbor!</b>
+            <p>We're reading your website now. Within one business day you'll get a message to book your 20-minute welcome call.</p>
           </div>
         </form>
       </div>

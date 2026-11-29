@@ -1,0 +1,121 @@
+/* Harbor "bright coast" layer: daylight, ocean blue, sunny coral. Loaded after theme.css on every page. */
+:root{
+  --ocean:#0B6E99; --ocean-2:#0A5A7E; --sky:#EAF5FB; --mist:#F5F9FC; --sunsand:#FFF6EA;
+  --coral-b:#FF7A59; --coral-b2:#FF8E70; --sunny:#FFB547; --mint:#2BB5A0;
+  --sea:var(--ocean); --copper-ink:#B8452E; --glass:var(--mint);
+  --ink:#0F1E33; --ink-2:#3A4A5E; --line:rgba(15,30,51,.1);
+  --paper:#FFFFFF; --offwhite:var(--mist);
+}
+body{background:var(--paper)}
+h1 em,h2 em{color:var(--ocean)}
+.eyebrow{color:var(--ocean)}
+.step__n{color:var(--ocean)}
+
+/* Buttons: one warm, unmistakable call to action */
+.btn--primary,.on-dark .btn--primary,.nav:not(.is-scrolled) .btn--primary,.nav .btn--primary{background:var(--coral-b);color:var(--ink);box-shadow:0 14px 30px -14px rgba(255,122,89,.75)}
+.btn--primary:hover,.on-dark .btn--primary:hover,.nav .btn--primary:hover{background:var(--coral-b2);color:var(--ink)}
+.checks li::before{background:var(--sky);color:var(--ocean)}
+
+/* ---------- Bright hero ---------- */
+.hero--bright{background:linear-gradient(180deg,#F3F9FD 0%,#FFFFFF 100%);color:var(--ink)}
+.hero--bright .hero__photo{background:transparent}
+.hero--bright .hero__photo .hero__slide.is-on{opacity:1}
+.hero--bright .hero__veil{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 38%,rgba(255,255,255,.35) 68%,rgba(255,255,255,.05) 100%),linear-gradient(0deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 30%)}
+.hero--bright h1{color:var(--ink)}
+.hero--bright h1 em{color:var(--ocean)}
+.hero--bright .eyebrow{color:var(--ocean)}
+.hero--bright .pulse{background:var(--mint);box-shadow:0 0 0 0 rgba(43,181,160,.5)}
+.hero--bright .hero__copy .lead{color:var(--ink-2)}
+.hero--bright .btn--ghost{color:var(--ink);border-color:rgba(15,30,51,.2);background:rgba(255,255,255,.8)}
+.hero--bright .btn--ghost:hover{border-color:var(--ink);background:#fff}
+.hero--bright .hero__facts{border-top-color:var(--line);color:var(--ink-2)}
+.hero--bright .hero__facts b{color:var(--ink)}
+.hero--bright .hero__scene{color:var(--ink-2)}
+.hero--bright .float{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 24px 50px -24px rgba(15,30,51,.35)}
+.hero--bright .float small{color:var(--ink-2)}
+.hero--bright .float--b b{color:var(--mint)}
+.hero--bright .callcard{box-shadow:0 40px 80px -30px rgba(11,110,153,.35)}
+body:has(.hero--bright) .nav:not(.is-scrolled) .brand,body:has(.hero--bright) .nav:not(.is-scrolled) .nav__links a{color:var(--ink)}
+body:has(.hero--bright) .nav:not(.is-scrolled) .nav__toggle span{background:var(--ink)}
+@media (max-width:760px){
+  .hero--bright h1,.hero--bright .hero__copy .lead{color:var(--ink)}
+  .hero--bright h1 em,.hero--bright .eyebrow{color:var(--ocean)}
+  .hero--bright .btn--ghost{color:var(--ink);border-color:rgba(15,30,51,.2);background:#fff}
+  .hero--bright .hero__veil{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.88) 60%,rgba(255,255,255,.7) 100%)}
+}
+
+/* ---------- Sections in daylight ---------- */
+.why{background:#fff}
+.why__card{background:var(--mist)}
+.why__icon{background:var(--ocean);color:#fff}
+.why__card:nth-child(2) .why__icon{background:var(--mint)}
+.why__card:nth-child(3) .why__icon{background:var(--coral-b);color:var(--ink)}
+.why__card:nth-child(5) .why__icon{background:var(--ocean-2)}
+.why__card:nth-child(6) .why__icon{background:var(--sunny);color:var(--ink)}
+.why__card:hover{border-color:var(--ocean)}
+.why__card .why__vs{color:var(--copper-ink)}
+.dir{background:var(--mist)}
+.dir__item ul li::before{background:var(--mint)}
+.dir__item h4 a span{color:var(--ocean)}
+
+/* Onboarding */
+.how{background:var(--sunsand)}
+.steps--five{grid-template-columns:repeat(5,1fr);gap:14px}
+.steps--five .step{padding:26px 22px;background:#fff;border:1px solid var(--line);box-shadow:none}
+.steps--five .step h3{font-size:19px}
+.steps--five .step p{font-size:15px;line-height:1.55}
+.steps--five .step__n{font-size:44px}
+.know{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.know__item{padding:26px 28px;border-radius:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ocean)}
+.know__item:nth-child(2){border-left-color:var(--mint)}
+.know__item:nth-child(3){border-left-color:var(--coral-b)}
+.know__item:nth-child(4){border-left-color:var(--sunny)}
+.know__item h3{font:650 19px/1.3 var(--sans);margin:0 0 8px}
+.know__item p{margin:0;color:var(--ink-2);line-height:1.6}
+
+/* Promise: sunny instead of night */
+.promise{background:linear-gradient(160deg,var(--sky),#fff 70%);color:var(--ink)}
+.promise h2{color:var(--ink)}
+.promise h2 em{color:var(--ocean)}
+.promise .eyebrow{color:var(--ocean)}
+.promise__list li{background:#fff;border-color:var(--line);box-shadow:0 20px 40px -30px rgba(15,30,51,.3)}
+.promise__list li::before{background:var(--coral-b);color:var(--ink)}
+.promise__list b{color:var(--ink)}
+.promise__list span{color:var(--ink-2)}
+
+/* Single membership */
+.one{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:stretch;margin-top:36px}
+.one__card{position:relative;padding:40px 36px;border-radius:28px;background:linear-gradient(165deg,#0F1E33,#0B3F5C);color:#fff;border:none;box-shadow:0 40px 80px -40px rgba(11,63,92,.7)}
+.one__card h3{color:#fff;font-size:28px;margin:8px 0 6px}
+.one__card .plan__for{color:#CFE3EE}
+.one__card .plan__price{color:#CFE3EE;margin:22px 0 8px}
+.one__card .plan__price b{font:600 72px/1 var(--serif);color:#fff;letter-spacing:-.03em}
+.one__card .vat{color:#9FBCCD}
+.one__card .plan__tag{position:static;display:inline-block;width:max-content;background:var(--sunny);color:var(--ink);padding:6px 12px;border-radius:999px;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.one__note{color:#CFE3EE;margin:0 0 24px}
+.one__small{font-size:13.5px;color:#9FBCCD;margin:14px 0 0;text-align:center}
+.one__list{padding:36px;border-radius:28px;background:var(--mist);border:1px solid var(--line)}
+.one__list h3{margin:0;font-size:22px}
+.one__list .checks{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.one__list .checks li{font-size:15px}
+.one__loc{margin:18px 0 0;padding-top:16px;border-top:1px dashed var(--line);color:var(--ink-2);font-size:15px}
+.plan.is-recommended{outline:3px solid var(--sunny);outline-offset:4px}
+.pricing .toggle .is-on{background:var(--ocean);color:#fff}
+
+/* Trust in daylight */
+.trust--light{background:#fff;color:var(--ink)}
+.trust--light h2{color:var(--ink)}
+.trust--light .card{background:var(--mist);border:1px solid var(--line)}
+.trust--light .card p{color:var(--ink-2)}
+.trust--light .card a{color:var(--ocean)}
+.trust--light .card__icon{background:var(--sky);color:var(--ocean)}
+.trust--light .card:hover{background:#fff;border-color:var(--ocean)}
+.trust--light h3{color:var(--ink)}
+
+.founder{background:var(--sunsand)}
+.founder__mark{background:var(--ocean)}
+
+@media (max-width:1100px){.steps--five{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.one{grid-template-columns:1fr}.know{grid-template-columns:1fr}}
+@media (max-width:640px){.steps--five{grid-template-columns:1fr}.one__list .checks{grid-template-columns:1fr}.one__card{padding:30px 24px}.one__list{padding:28px 22px}.one__card .plan__price b{font-size:58px}}
+.steps--five .step::after{background:linear-gradient(90deg,var(--ocean),var(--mint))}
