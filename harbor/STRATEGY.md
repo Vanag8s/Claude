@@ -65,3 +65,19 @@ For each niche: use the matching industry page as your landing page, record one 
 - Don't put up fake reviews, logos or "10,000 businesses trust us". It's illegal in the EU (unfair commercial practices) and it kills trust.
 - Don't promise it never makes mistakes. Promise it hands the hard calls to a person.
 - Don't compete on being the cheapest. Compete on being the one that is **set up for them, speaks their language, and sends them a text after every call**.
+
+## 6. Why people should choose Harbor (your pitch)
+
+**One line:** "Most AI receptionists take messages. Harbor wins you customers, in your customers' language."
+
+**The six things that make Harbor different** (now on the homepage under "Why Harbor"):
+1. **It sells, not just answers.** It recommends the right ticket, package or plan and handles price objections.
+2. **It speaks your customers' language.** Lithuanian, English, Russian, Polish and more.
+3. **It hears how the caller feels.** Short answers for rushed callers, reassurance for worried ones, a person for angry ones.
+4. **You teach it in plain words.** No flows, prompts or developers.
+5. **It's honest and made for the EU.** It always says it's an AI, prices are in euros, and data is covered by a GDPR agreement.
+6. **It's set up for you, by a person.** You (the founder) build it, test it with them, and stay one message away.
+
+**The Harbor promise:** 30 calls caught or the first month is free. Hear it before you pay. No contract. You stay in control.
+
+Say these in this order on every sales call: their problem (missed calls), then the promise, then let them hear it, then the price.
