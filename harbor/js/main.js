@@ -125,7 +125,7 @@
   }
 
   /* ---------- ROI calculator ---------- */
-  const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+  const fmt = n => '€' + Math.round(n).toLocaleString('en-US');
   const ids = ['calls', 'missed', 'ticket', 'close'];
   const roi = () => {
     const v = Object.fromEntries(ids.map(id => [id, +$('#' + id).value]));
