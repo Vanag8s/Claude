@@ -36,13 +36,13 @@
     "voice": "",
     "stt_provider": "Deepgram",
     "speech_model": "nova-3-general",
-    "_note": "voice_gender picks a voice from 'voices' (Google Chirp3 HD: Aoede = woman, Charon = man). Set 'voice' to override with a specific ElevenLabs/Google/Amazon voice. multilingual: true switches to auto language detection (requires ElevenLabs + Deepgram).",
+    "_note": "voice_gender picks a voice from 'voices' (Google Chirp3 HD: Kore = woman, Charon = man). Set 'voice' to override with a specific ElevenLabs/Google/Amazon voice. multilingual: true switches to auto language detection (requires ElevenLabs + Deepgram).",
     "multilingual": false,
     "language": "en-US",
     "voices": {
       "female": {
         "tts_provider": "Google",
-        "voice": "en-US-Chirp3-HD-Aoede"
+        "voice": "en-US-Chirp3-HD-Kore"
       },
       "male": {
         "tts_provider": "Google",

@@ -141,7 +141,7 @@
     const recovered = lostMonthly * 0.5;
     $('#lost').textContent = fmt(lostMonthly);
     $('#recovered').textContent = fmt(recovered);
-    $('#multiple').textContent = (recovered / 349).toFixed(1) + '×';
+    $('#multiple').textContent = (recovered / 199).toFixed(1) + '×';
   };
   ids.forEach(id => $('#' + id).addEventListener('input', roi)); roi();
   let roiTracked = false;
@@ -152,7 +152,7 @@
   $$('.toggle button').forEach(b => b.addEventListener('click', () => {
     $$('.toggle button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     const k = b.dataset.billing === 'annual' ? 'a' : 'm';
-    $$('.plan__price b').forEach(p => (p.textContent = '$' + (+p.dataset[k]).toLocaleString('en-US')));
+    $$('.plan__price b').forEach(p => (p.textContent = '€' + (+p.dataset[k]).toLocaleString('en-US')));
   }));
   /* ---------- Payment links (Stripe) ---------- */
   let billing = 'monthly', links = null;
@@ -207,6 +207,19 @@
     window.hTrack?.('generate_lead', { trade: data.trade, plan: data.plan || 'none' });
     $('#formDone').hidden = false;
     $('#formDone').setAttribute('tabindex', '-1'); $('#formDone').focus();
+  });
+
+  /* ---------- Industry directory search ---------- */
+  const ds = $('#dirSearch');
+  if (ds) ds.addEventListener('input', () => {
+    const q = ds.value.trim().toLowerCase();
+    let any = false;
+    $$('.dir__group').forEach(g => {
+      let n = 0;
+      $$('.dir__item', g).forEach(it => { const hit = !q || it.dataset.q.includes(q); it.hidden = !hit; if (hit) n++; });
+      g.hidden = !n; if (n) any = true;
+    });
+    $('#dirNone').hidden = any;
   });
 
   /* ---------- CTA tracking ---------- */

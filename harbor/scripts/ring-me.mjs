@@ -21,7 +21,7 @@ if (!sid) {
   sid = (await r.json()).accounts?.[0]?.sid;
 }
 const esc = t => t.replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
-const woman = "Google.en-US-Chirp3-HD-Aoede", man = "Google.en-US-Chirp3-HD-Charon";
+const woman = "Google.en-US-Chirp3-HD-Kore", man = "Google.en-US-Chirp3-HD-Charon";
 const lines = [
   [woman, "Hi! This is Harbor, your AI receptionist. This is the voice your customers will hear when they call."],
   [woman, "For example: Thanks for calling Lagoon Bay Waterpark! We're open Saturdays from nine in the morning until ten at night. Kids who are fourteen or fifteen can come without an adult, they just need a student ID. And for a family of four, the family ticket is seventy nine dollars. Shall I save one for you?"],

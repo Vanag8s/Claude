@@ -109,7 +109,7 @@ try {
   await vp.evaluate(() => window.__hear("how much does it cost", false));
   ok('Caller can interrupt: speech stops instantly', (await vp.evaluate(() => window.__voice.cancels)) === 1);
   await vp.evaluate(() => window.__hear("how much does it cost", true)); await vp.waitForTimeout(1900);
-  ok('Answers the interrupting question out loud', (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('149'));
+  ok('Answers the interrupting question out loud', (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('79'));
   await vp.click('#botMic'); // mic off again
   await vp.click('.vpick [data-g=male]'); await vp.waitForTimeout(150);
   ok("Man's voice: plays the recorded greeting + switches the call player", (await vp.evaluate(() => window.__played?.at(-1) || '')).endsWith('greeting-man.mp3') && (await vp.getAttribute('#callAudio', 'src')).endsWith('call-man.mp3') && (await vp.evaluate(() => window.harborVoices.voice.name)) === 'Microsoft Guy Online (Natural)');
@@ -118,7 +118,7 @@ try {
   await vp.check('.vpick [data-aloud]');
   const before = await vp.evaluate(() => window.__voice.spoken.length);
   await vp.fill('#botInput', 'How much does it cost?'); await vp.press('#botInput', 'Enter'); await vp.waitForTimeout(1900);
-  ok('Read replies aloud works without the mic', (await vp.evaluate(() => window.__voice.spoken.length)) > before && (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('149'));
+  ok('Read replies aloud works without the mic', (await vp.evaluate(() => window.__voice.spoken.length)) > before && (await vp.evaluate(() => window.__voice.spoken.at(-1))).includes('79'));
   ok('Voice choice is remembered', (await vp.evaluate(() => JSON.parse(localStorage.getItem('harbor_voice')).gender)) === 'female');
   ok('No JS errors in voice mode', verr.length === 0); if (verr.length) console.log(verr);
   await vctx.close();

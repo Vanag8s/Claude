@@ -67,5 +67,5 @@ For the website's "Call me" demo, also add `DEMO_FROM_NUMBER`, `LIVE_VOICE_URL` 
 
 ### Voices
 - **Website demo:** uses the voices on the visitor's device. Choose Woman/Man; "More voices" lists everything available. Microsoft Edge has the most natural free voices (marked ★), and Safari's premium voices are also good.
-- **Phone:** Google Chirp3 HD voices, natural and interruptible: **Aoede** (woman) or **Charon** (man), set per business on the setup page. For your own custom or cloned voice, put an ElevenLabs voice ID in `config/business.json` → `live_voice.voice`.
+- **Phone:** Google Chirp3 HD voices, natural and interruptible: **Kore** (woman) or **Charon** (man), set per business on the setup page. For your own custom or cloned voice, put an ElevenLabs voice ID in `config/business.json` → `live_voice.voice`.
 - **Lithuanian phone calls:** Twilio currently lists only one standard (less natural) Lithuanian voice, a man's voice. Test it before you sell in Lithuanian; ElevenLabs may sound better.

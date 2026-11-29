@@ -12,9 +12,9 @@
   if (!log) return;
 
   const PLANS = {
-    shore: { name: 'Shore', price: 149, for: 'small & solo businesses' },
-    tide: { name: 'Tide', price: 349, for: 'growing businesses' },
-    ocean: { name: 'Ocean', price: 899, for: 'big teams & multiple locations' },
+    shore: { name: 'Shore', price: 79, for: 'small & solo businesses' },
+    tide: { name: 'Tide', price: 199, for: 'growing businesses' },
+    ocean: { name: 'Ocean', price: 449, for: 'big teams & multiple locations' },
   };
   const SAMPLE = {
     company: 'Riverside Plumbing',
@@ -114,9 +114,9 @@
     switch (r.action) {
       case 'show_plans':
         return quick([
-          { label: `Shore · $149`, run: () => handle('Tell me about Shore') },
-          { label: `Tide · $349`, run: () => handle('Tell me about Tide') },
-          { label: `Ocean · $899`, run: () => handle('Tell me about Ocean') },
+          { label: `Shore · €79`, run: () => handle('Tell me about Shore') },
+          { label: `Tide · €199`, run: () => handle('Tell me about Tide') },
+          { label: `Ocean · €449`, run: () => handle('Tell me about Ocean') },
           { label: 'Compare all', run: () => goTo('membership') },
         ]);
       case 'recommend_plan':
@@ -202,21 +202,21 @@
     }
     if (/(sign me up|sign up|get started|start (my )?membership|join|let'?s do it|i'?m in|buy|subscribe)/.test(s)) {
       r.stage = 'ready_to_buy'; r.sell_now = true; r.action = 'start_membership'; r.plan = plan;
-      r.reply = `Wonderful, welcome aboard! I'd start you on ${PLANS[plan].name} at $${PLANS[plan].price} a month. If it doesn't catch 30 calls you'd have missed in your first 30 days, the month's free. The sign-up takes a minute.`;
+      r.reply = `Wonderful, welcome aboard! I'd start you on ${PLANS[plan].name} at €${PLANS[plan].price} a month. If it doesn't catch 30 calls you'd have missed in your first 30 days, the month's free. The sign-up takes a minute.`;
       return r;
     }
     const askedAbout = s.match(/tell me about (shore|tide|ocean)/);
     if (askedAbout) {
       const p = PLANS[askedAbout[1]]; r.stage = 'evaluating'; r.sell_now = true; r.action = 'recommend_plan'; r.plan = askedAbout[1];
-      r.reply = `${p.name} is $${p.price} a month, made for ${p.for}. No contract, set up for you in 48 hours, and the first month's free if it doesn't pay off.`;
+      r.reply = `${p.name} is €${p.price} a month, made for ${p.for}. No contract, set up for you in 48 hours, and the first month's free if it doesn't pay off.`;
       return r;
     }
     if (/(price|cost|how much|pricing|expensive|cheap|afford|per month|plans?\b)/.test(s)) {
       r.stage = 'evaluating'; r.sell_now = true; r.plan = b.size !== 'unknown' ? plan : 'none';
       r.action = r.plan !== 'none' ? 'recommend_plan' : 'show_plans';
       r.reply = tone.label === 'rushed'
-        ? `From $149 a month. ${r.plan !== 'none' ? `For you, ${PLANS[plan].name} at $${PLANS[plan].price}.` : 'Three sizes, no contract.'}`
-        : `It's a monthly membership with no contract: Shore $149 for small businesses, Tide $349 for growing ones, and Ocean $899 for big teams.${r.plan !== 'none' ? ` From what you've told me, ${PLANS[plan].name} fits best.` : ' How many people answer your phones today?'}`;
+        ? `From €79 a month. ${r.plan !== 'none' ? `For you, ${PLANS[plan].name} at €${PLANS[plan].price}.` : 'Three sizes, no contract.'}`
+        : `It's a monthly membership with no contract: Shore €79 for small businesses, Tide €199 for growing ones, and Ocean €449 for big teams.${r.plan !== 'none' ? ` From what you've told me, ${PLANS[plan].name} fits best.` : ' How many people answer your phones today?'}`;
       return r;
     }
     if (tone.label === 'skeptical' || /(robot|sound(s)? (real|human|natural)|ai on the phone)/.test(s)) {

@@ -440,3 +440,61 @@ h1 em,h2 em{color:var(--copper-ink)}
   .film__row{overflow-x:auto}
   .hero--dark .hero__photo .hero__slide.is-on{animation:none}
 }
+
+.vat{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+.plan--hot .vat{color:var(--pale)}
+
+/* ---------- Industry pages ---------- */
+.ipage__hero{position:relative;overflow:hidden;background:var(--navy);padding:150px 0 110px;isolation:isolate}
+.ipage__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;z-index:-2}
+.ipage__hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,29,48,.96) 0%,rgba(16,29,48,.75) 55%,rgba(16,29,48,.45) 100%)}
+.ipage__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.ipage__hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1.04}
+.ipage__call{transform:none}
+.ipage__talk{display:flex;flex-direction:column;gap:9px}
+.ipage__talk .bub{font-size:15px;max-width:85%}
+.ipage__cols{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.ipage__box{padding:30px;border-radius:24px;background:var(--beige)}
+.ipage__box h3{font-size:22px}.ipage__box p{color:var(--ink-2)}
+.ipage__faq{background:var(--offwhite);padding-top:0}
+.ipage__more{padding-top:0}
+.ipage__rels{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ipage__rel{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font:600 15px var(--sans);color:var(--ink);transition:border-color .3s,transform .3s var(--ease)}
+.ipage__rel:hover{border-color:var(--navy);transform:translateY(-2px)}
+.ipage__cta{background:linear-gradient(160deg,var(--navy-2),var(--navy));padding:100px 0;text-align:center}
+.ipage__cta .lead{margin-inline:auto}
+.ipage .nav:not(.is-scrolled) .brand{color:#fff}
+@media (max-width:900px){.ipage__grid,.ipage__cols{grid-template-columns:1fr;gap:32px}.ipage__hero{padding:120px 0 80px}}
+
+/* ---------- Clean pass: fewer effects, more product ---------- */
+body::before{display:none}
+.aurora,#particles,.grain,.glow,.shimmer,.flare{display:none!important}
+.hero--dark h1 em{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--sand);-webkit-text-fill-color:currentColor;animation:none}
+.btn--sheen::after{display:none}
+.hero__veil{background:linear-gradient(90deg,rgba(16,29,48,.94) 0%,rgba(16,29,48,.78) 45%,rgba(16,29,48,.35) 100%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Industry directory ---------- */
+.dir{background:var(--offwhite)}
+.dir__search{display:block;max-width:520px;margin:28px 0 8px}
+.dir__search input{width:100%;padding:16px 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:500 16px var(--sans);color:var(--ink)}
+.dir__search input:focus{outline:2px solid var(--navy);outline-offset:2px}
+.dir__none{color:var(--ink-2)}
+.dir__groups{display:grid;gap:44px;margin-top:36px}
+.dir__group h3{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dir__group h3 small{font-weight:500;opacity:.6;margin-left:6px}
+.dir__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dir__item{padding:20px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line);transition:border-color .3s,transform .3s var(--ease)}
+.dir__item:hover{border-color:var(--navy-3,#829BB7);transform:translateY(-2px)}
+.dir__item h4{font:650 17px var(--sans);margin:0 0 10px;color:var(--ink)}
+.dir__item h4 a{color:inherit;text-decoration:none}
+.dir__item h4 a span{color:var(--copper-ink);transition:margin .3s}
+.dir__item h4 a:hover span{margin-left:4px}
+.dir__item ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.dir__item ul li{font-size:14.5px;line-height:1.45;color:var(--ink-2);padding-left:16px;position:relative}
+.dir__item ul li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--glass)}
+.dir__item[hidden],.dir__group[hidden]{display:none}
+.hero--dark h1{font-size:clamp(42px,5.4vw,76px)}
+.ipage__talk .bub{margin:0;padding:11px 15px;border-radius:18px;line-height:1.45}
+.ipage__talk .bub--ai{border-bottom-left-radius:5px;align-self:flex-start}
+.ipage__talk .bub--cx{border-bottom-right-radius:5px;align-self:flex-end}

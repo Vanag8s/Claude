@@ -1,0 +1,112 @@
+{
+  "_note": "Every business type Harbor is built for. 'page' links to a dedicated landing page when one exists.",
+  "groups": [
+    {
+      "name": "Health & care",
+      "items": [
+        {"name": "Dental clinics", "page": "dentists", "calls": ["Books check-ups and emergency slots", "Answers price and insurance questions", "Fills cancellations from a waiting list"]},
+        {"name": "Medical clinics & GPs", "page": "clinics", "calls": ["Books and moves appointments", "Routes urgent symptoms to staff or emergency services", "Answers opening hours and test-result questions"]},
+        {"name": "Physiotherapy & chiropractic", "page": "physio", "calls": ["Books first assessments and follow-ups", "Explains treatments and prices", "Sends reminders to cut no-shows"]},
+        {"name": "Veterinary clinics", "page": "vets", "calls": ["Books vaccinations and check-ups", "Triages urgent pet emergencies to the vet on call", "Answers pricing and opening hours"]},
+        {"name": "Opticians", "calls": ["Books eye tests", "Answers frame and lens questions", "Tells customers when glasses are ready"]},
+        {"name": "Psychologists & therapists", "calls": ["Books intake calls discreetly", "Explains fees and availability", "Passes crisis calls to the right helpline"]},
+        {"name": "Pharmacies", "calls": ["Answers opening hours and stock questions", "Takes prescription-ready callbacks", "Directs medical questions to the pharmacist"]},
+        {"name": "Aesthetic & cosmetic clinics", "calls": ["Books consultations", "Answers treatment and price questions", "Captures leads from ad campaigns"]}
+      ]
+    },
+    {
+      "name": "Beauty & wellness",
+      "items": [
+        {"name": "Hair salons", "page": "salons", "calls": ["Books, moves and cancels appointments", "Matches clients to the right stylist", "Fills last-minute gaps"]},
+        {"name": "Barbershops", "page": "barbers", "calls": ["Books cuts in seconds", "Answers walk-in and price questions", "Sends confirmation texts"]},
+        {"name": "Nail & lash studios", "calls": ["Books treatments", "Answers price lists", "Handles reschedules"]},
+        {"name": "Spas & massage", "calls": ["Books treatments and couples packages", "Sells gift vouchers", "Answers what to bring"]},
+        {"name": "Tattoo studios", "calls": ["Books consultations", "Answers pricing and aftercare", "Collects design ideas before the call back"]},
+        {"name": "Yoga & pilates studios", "calls": ["Books classes and intro offers", "Answers schedule questions", "Sells memberships"]}
+      ]
+    },
+    {
+      "name": "Food & hospitality",
+      "items": [
+        {"name": "Restaurants", "page": "restaurants", "calls": ["Takes reservations during the rush", "Answers menu, allergy and parking questions", "Handles large-group enquiries"]},
+        {"name": "Cafés & bakeries", "calls": ["Takes cake and catering orders", "Answers opening hours", "Handles pre-orders"]},
+        {"name": "Hotels & guesthouses", "page": "hotels", "calls": ["Answers availability and room questions", "Takes bookings and late-arrival notes", "Handles questions in the guest's language"]},
+        {"name": "Catering", "calls": ["Qualifies event enquiries", "Collects date, headcount and budget", "Books tastings"]},
+        {"name": "Bars & event venues", "calls": ["Books tables and private events", "Answers capacity and pricing", "Captures wedding and party leads"]},
+        {"name": "Campsites & holiday rentals", "calls": ["Answers availability and prices", "Explains check-in and rules", "Takes bookings"]}
+      ]
+    },
+    {
+      "name": "Leisure & entertainment",
+      "items": [
+        {"name": "Waterparks & leisure centres", "page": "leisure", "calls": ["Answers opening hours and age rules", "Sells tickets and family passes", "Books birthday parties"]},
+        {"name": "Gyms & fitness studios", "page": "gyms", "calls": ["Sells memberships and free trials", "Books personal training", "Answers class times"]},
+        {"name": "Escape rooms & activity centres", "calls": ["Books sessions and groups", "Answers age and difficulty questions", "Sells gift cards"]},
+        {"name": "Golf, tennis & padel clubs", "calls": ["Books courts and tee times", "Explains membership", "Handles lessons"]},
+        {"name": "Kids' play centres", "calls": ["Books parties", "Answers safety and age rules", "Handles group visits"]},
+        {"name": "Tour & boat operators", "calls": ["Answers schedules and prices", "Takes bookings", "Handles weather questions"]}
+      ]
+    },
+    {
+      "name": "Property",
+      "items": [
+        {"name": "Real estate agencies", "page": "real-estate", "calls": ["Answers listing questions day and night", "Books viewings", "Qualifies budget, timing and financing"]},
+        {"name": "Property management", "page": "property-management", "calls": ["Logs repair requests and urgency", "Answers tenant questions", "Routes emergencies like leaks to the on-call manager"]},
+        {"name": "Short-term rental hosts", "calls": ["Answers guest questions 24/7", "Explains check-in", "Escalates problems during a stay"]},
+        {"name": "Mortgage brokers", "calls": ["Qualifies leads", "Books consultations", "Answers which documents to bring"]}
+      ]
+    },
+    {
+      "name": "Automotive",
+      "items": [
+        {"name": "Car dealerships", "page": "car-dealers", "calls": ["Books test drives", "Answers stock and price questions", "Captures trade-in details"]},
+        {"name": "Auto repair & tyre shops", "page": "auto-repair", "calls": ["Books services and tyre changes", "Gives price ranges", "Updates customers on car status"]},
+        {"name": "Car wash & detailing", "calls": ["Books detailing slots", "Answers packages and prices", "Sells memberships"]},
+        {"name": "Driving schools", "calls": ["Books lessons", "Answers course prices", "Explains exam steps"]},
+        {"name": "Car rental", "calls": ["Answers availability", "Takes bookings", "Explains deposit and insurance rules"]}
+      ]
+    },
+    {
+      "name": "Trades & home services",
+      "items": [
+        {"name": "Plumbers", "page": "plumbers", "calls": ["Gives safety steps for leaks", "Books jobs and emergency call-outs", "Quotes approved price ranges"]},
+        {"name": "Electricians", "page": "electricians", "calls": ["Triages dangerous calls", "Books jobs and estimates", "Answers EV charger questions"]},
+        {"name": "HVAC & heating", "page": "hvac", "calls": ["Triages no-heat emergencies", "Books services", "Sells maintenance plans"]},
+        {"name": "Roofers", "page": "roofers", "calls": ["Books storm inspections", "Qualifies big jobs", "Handles storm surges"]},
+        {"name": "Cleaning services", "calls": ["Quotes from size and frequency", "Books cleans", "Handles reschedules"]},
+        {"name": "Movers", "calls": ["Collects move details", "Books surveys", "Answers price questions"]},
+        {"name": "Locksmiths", "calls": ["Handles lockouts 24/7", "Dispatches the on-call locksmith", "Gives call-out prices"]},
+        {"name": "Pest control", "calls": ["Identifies the problem", "Books treatments", "Answers safety questions"]},
+        {"name": "Solar & window installers", "calls": ["Qualifies leads", "Books home surveys", "Answers financing questions"]},
+        {"name": "Landscaping & gardening", "calls": ["Books quotes", "Answers service areas", "Sells seasonal packages"]}
+      ]
+    },
+    {
+      "name": "Professional services",
+      "items": [
+        {"name": "Law firms", "page": "law-firms", "calls": ["Runs first intake by practice area", "Books consultations", "Never gives legal advice; passes it to a lawyer"]},
+        {"name": "Accountants & bookkeepers", "calls": ["Books meetings", "Answers deadline questions", "Collects what the client needs"]},
+        {"name": "Insurance agencies", "calls": ["Qualifies quote requests", "Logs claims and routes urgent ones", "Books callbacks"]},
+        {"name": "Recruitment agencies", "calls": ["Screens candidates", "Books interviews", "Answers role questions"]},
+        {"name": "Marketing & design agencies", "calls": ["Qualifies leads and budgets", "Books discovery calls", "Handles client messages"]}
+      ]
+    },
+    {
+      "name": "Education & childcare",
+      "items": [
+        {"name": "Language & tutoring schools", "calls": ["Books trial lessons", "Answers course prices and levels", "Takes enrolments"]},
+        {"name": "Music & dance schools", "calls": ["Books trial classes", "Answers schedules", "Sells term passes"]},
+        {"name": "Kindergartens & childcare", "calls": ["Answers place availability", "Books visits", "Takes absence messages"]}
+      ]
+    },
+    {
+      "name": "Retail & local shops",
+      "items": [
+        {"name": "Furniture & kitchen showrooms", "calls": ["Books design appointments", "Answers stock and delivery questions", "Captures quote requests"]},
+        {"name": "Florists", "calls": ["Takes orders and delivery details", "Answers prices", "Handles same-day requests"]},
+        {"name": "Bike & sports shops", "calls": ["Books repairs", "Answers stock questions", "Takes reservations"]},
+        {"name": "Phone & computer repair", "calls": ["Gives repair price ranges", "Books drop-offs", "Updates on repair status"]}
+      ]
+    }
+  ]
+}

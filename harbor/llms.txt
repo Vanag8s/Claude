@@ -3,7 +3,7 @@
 > Harbor is an AI receptionist offered as a monthly membership for small, growing and large businesses that miss calls: trades, clinics, salons, offices, restaurants and multi-location teams. It answers every phone call in about two rings, 24/7, in a natural human-sounding voice that callers can interrupt. It quotes the business's approved prices, books jobs into the calendar, transfers emergencies live, texts back callers who hang up, and sends the owner a summary of every call.
 
 ## Key facts
-- Membership: Shore $149/mo (small & solo, 150 calls), Tide $349/mo (growing, 600 calls), Ocean $899/mo (big teams, unlimited). No contracts.
+- Membership: Shore €79/mo (small & solo, 150 calls), Tide €199/mo (growing, 400 calls), Ocean €449/mo (big teams, 1,200 calls). Extra calls €0.40. No contracts.
 - Promise: if Harbor doesn't catch at least 30 calls you'd have missed in the first 30 days, the first month is free.
 - Setup: done for you, live in 48 hours. Keeps the business's existing phone number (call forwarding).
 - Always tells callers it is a virtual assistant.
@@ -17,3 +17,62 @@
 - [For electricians](https://harbor-ai.example/electricians.html)
 - [Privacy Policy](https://harbor-ai.example/legal/privacy.html)
 - [Terms of Service](https://harbor-ai.example/legal/terms.html)
+
+## Industries
+- Dental clinics: https://harbor-ai.example/dentists.html
+- Medical clinics & GPs: https://harbor-ai.example/clinics.html
+- Physiotherapy & chiropractic: https://harbor-ai.example/physio.html
+- Veterinary clinics: https://harbor-ai.example/vets.html
+- Opticians
+- Psychologists & therapists
+- Pharmacies
+- Aesthetic & cosmetic clinics
+- Hair salons: https://harbor-ai.example/salons.html
+- Barbershops: https://harbor-ai.example/barbers.html
+- Nail & lash studios
+- Spas & massage
+- Tattoo studios
+- Yoga & pilates studios
+- Restaurants: https://harbor-ai.example/restaurants.html
+- Cafés & bakeries
+- Hotels & guesthouses: https://harbor-ai.example/hotels.html
+- Catering
+- Bars & event venues
+- Campsites & holiday rentals
+- Waterparks & leisure centres: https://harbor-ai.example/leisure.html
+- Gyms & fitness studios: https://harbor-ai.example/gyms.html
+- Escape rooms & activity centres
+- Golf, tennis & padel clubs
+- Kids' play centres
+- Tour & boat operators
+- Real estate agencies: https://harbor-ai.example/real-estate.html
+- Property management: https://harbor-ai.example/property-management.html
+- Short-term rental hosts
+- Mortgage brokers
+- Car dealerships: https://harbor-ai.example/car-dealers.html
+- Auto repair & tyre shops: https://harbor-ai.example/auto-repair.html
+- Car wash & detailing
+- Driving schools
+- Car rental
+- Plumbers: https://harbor-ai.example/plumbers.html
+- Electricians: https://harbor-ai.example/electricians.html
+- HVAC & heating: https://harbor-ai.example/hvac.html
+- Roofers: https://harbor-ai.example/roofers.html
+- Cleaning services
+- Movers
+- Locksmiths
+- Pest control
+- Solar & window installers
+- Landscaping & gardening
+- Law firms: https://harbor-ai.example/law-firms.html
+- Accountants & bookkeepers
+- Insurance agencies
+- Recruitment agencies
+- Marketing & design agencies
+- Language & tutoring schools
+- Music & dance schools
+- Kindergartens & childcare
+- Furniture & kitchen showrooms
+- Florists
+- Bike & sports shops
+- Phone & computer repair
