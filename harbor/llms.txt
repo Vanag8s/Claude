@@ -3,7 +3,7 @@
 > Harbor is an AI receptionist offered as a monthly membership for small, growing and large businesses that miss calls: trades, clinics, salons, offices, restaurants and multi-location teams. It answers every phone call in about two rings, 24/7, in a natural human-sounding voice that callers can interrupt. It quotes the business's approved prices, books jobs into the calendar, transfers emergencies live, texts back callers who hang up, and sends the owner a summary of every call.
 
 ## Key facts
-- Membership: one plan, €149/month excl. VAT (yearly €1,490), everything included, 400 calls a month then €0.30 per call, extra locations €99/month. No contract.
+- Membership: one plan, €149/month excl. VAT (yearly €1,490), everything included, 600 minutes a month (about 10 calls a day) then €0.20 per minute, extra locations €99/month. No contract.
 - Onboarding: each member gets their own Harbor number; Harbor reads their website, a 20-minute welcome call sets rules, voice and languages; live within 48 hours.
 - Promise: if Harbor doesn't catch at least 30 calls you'd have missed in the first 30 days, the first month is free.
 - Setup: done for you, live in 48 hours. Keeps the business's existing phone number (call forwarding).

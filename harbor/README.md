@@ -1,6 +1,6 @@
 # Harbor: the AI receptionist membership
 
-Harbor is an AI receptionist sold as a **monthly membership** to businesses that miss calls: one plan, €149/month with everything included (400 calls, then €0.30 per call; extra locations €99/month).
+Harbor is an AI receptionist sold as a **monthly membership** to businesses that miss calls: one plan, €149/month with everything included (600 minutes, about 10 calls a day, then €0.20 per minute; extra locations €99/month).
 The site has a warm sand-and-sea design, and its chat bot is Harbor itself: a salesperson that senses the visitor's tone and knows when to sell.
 
 - `FOUNDERS_REPORT.md`: the business review (the generic agency failed at 17/40, Harbor passed at 32/40)

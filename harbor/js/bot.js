@@ -212,7 +212,7 @@
       r.action = r.plan !== 'none' ? 'recommend_plan' : 'show_plans';
       r.reply = tone.label === 'rushed'
         ? `€149 a month, everything included, no contract.`
-        : `It's one membership, €149 a month with everything included: 24/7 answering, bookings, languages, Sales mode and personal setup. 400 calls a month are included and there's no contract.${r.plan !== 'none' ? '' : ' How many calls do you get in a week?'}`;
+        : `It's one membership, €149 a month with everything included: 24/7 answering, bookings, languages, Sales mode and personal setup. 600 minutes a month are included, about 10 calls a day, and there's no contract.${r.plan !== 'none' ? '' : ' How many calls do you get in a week?'}`;
       return r;
     }
     if (tone.label === 'skeptical' || /(robot|sound(s)? (real|human|natural)|ai on the phone)/.test(s)) {

@@ -3,6 +3,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { getAI } from "./ai.js";
 import { business } from "./receptionist.js";
 import { sendSms, postWebhook, ownerPhone } from "./twilio.js";
+import { logEvent as storeLog } from "./store.js";
+import { afterHours } from "./report.js";
+
+const OUTCOME = { booked: "booked", transferred: "transferred", needs_callback: "needs_callback", info_only: "info", spam_or_wrong_number: "spam" };
 
 const SCHEMA = {
   type: "object",
@@ -19,7 +23,7 @@ const SCHEMA = {
 };
 
 let client;
-export async function summarizeCall(history, { from, to, callSid, booked, demo, company = business.company, owner = ownerPhone, businessId = null }, { anthropic } = {}) {
+export async function summarizeCall(history, { from, to, callSid, booked, demo, company = business.company, owner = ownerPhone, businessId = null }, { anthropic, logEvent = storeLog } = {}) {
   const transcript = history
     .filter(h => !h.content.startsWith("(call connected)"))
     .map(h => `${h.role === "user" ? "Caller" : "Harbor"}: ${h.content.replace(/^\(You were interrupted[^\n]*\n/, "")}`)
@@ -28,7 +32,7 @@ export async function summarizeCall(history, { from, to, callSid, booked, demo, 
 
   const c = anthropic || (client ??= getAI());
   const res = await c.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-haiku-5-5",
     max_tokens: 1024,
     output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
     system: `You write short after-call notes for the owner of ${company}. Be factual; use only what is in the transcript.`,
@@ -38,6 +42,8 @@ export async function summarizeCall(history, { from, to, callSid, booked, demo, 
   const text = res.content.find(b => b.type === "text")?.text;
   if (!text) return null;
   const s = JSON.parse(text);
+
+  if (businessId && !demo) await logEvent(businessId, { kind: "conversation", channel: "call", outcome: OUTCOME[s.outcome] || "info", reason: s.reason, urgent: !!s.urgent, after_hours: afterHours() }).catch(() => {});
 
   const tag = s.urgent ? "🚨 URGENT · " : "";
   const line = `${tag}${s.caller_name || "Caller"} (${from}): ${s.reason}. ${s.outcome.replace(/_/g, " ")}.${s.follow_up ? " Next: " + s.follow_up : ""}`;

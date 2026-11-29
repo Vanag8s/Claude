@@ -153,7 +153,7 @@
     $$('.toggle button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
     const k = b.dataset.billing === 'annual' ? 'a' : 'm';
     $$('.plan__price b').forEach(p => (p.textContent = '€' + (+p.dataset[k]).toLocaleString('en-US')));
-    const bn = $('#billNote'); if (bn) bn.textContent = k === 'a' ? '400 calls a month included, then €0.30 per call. €1,490 billed yearly (2 months free).' : '400 calls a month included, then €0.30 per call. Billed monthly.';
+    const bn = $('#billNote'); if (bn) bn.textContent = k === 'a' ? '600 minutes a month included (about 10 calls a day), then €0.20 per minute. €1,490 billed yearly (2 months free).' : '600 minutes a month included (about 10 calls a day), then €0.20 per minute. Billed monthly.';
     const ps = $('#planSelect'); if (ps) ps.value = k === 'a' ? 'harbor-yearly' : 'harbor';
   }));
   /* ---------- Payment links (Stripe) ---------- */

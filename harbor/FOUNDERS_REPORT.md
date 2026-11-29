@@ -81,7 +81,7 @@ what both of them lack: it books jobs, transfers emergencies live, texts back ca
 
 ## Update 4: repositioned as a membership for every business size
 Harbor is no longer only for trades. It's an **AI receptionist membership** for any business that misses calls:
-- **One Harbor membership, €149/mo** with everything included (400 calls, then €0.30 per call; extra locations €99/mo).
+- **One Harbor membership, €149/mo** with everything included (600 minutes, about 10 calls a day, then €0.20 per minute; extra locations €99/mo).
 - Promise: catch 30 calls you'd have missed in 30 days, or the first month is free.
 - The website bot *is* the product demo: it senses tone, decides when to sell, and role-plays as the visitor's receptionist.
 

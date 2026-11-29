@@ -132,7 +132,8 @@ const { ownerLine } = await import("../api/_lib/agent.js");
 const barber = { id: "barb01", profile: { ...EXAMPLE_WATERPARK, company: "Fade Lab Barbers", type: "barbershop", mode: "receptionist", phone_number: "+37052000111", owner_phone: "+37060000999", language: "Lithuanian" } };
 const threads = new Map(); const sent = [];
 const sres = () => ({ code: 0, out: "", headers: {}, status(c) { this.code = c; return this; }, send(b) { this.out = b; return this; }, json(b) { this.out = JSON.stringify(b); return this; }, setHeader(k, v) { this.headers[k] = v; }, end() { return this; } });
-const sDeps = (calls, extra = {}) => ({ anthropic: { beta: { messages: { create: async p => { sDeps.last = p; return calls.shift(); } } } }, businessForNumber: async n => (n === barber.profile.phone_number ? barber : null), getThread: async k => threads.get(k) || null, saveThread: async (k, t) => threads.set(k, t), notify: async (text, payload) => sent.push({ text, payload }), ...extra });
+const events = [];
+const sDeps = (calls, extra = {}) => ({ logEvent: async (id, e) => events.push({ id, ...e }), anthropic: { beta: { messages: { create: async p => { sDeps.last = p; return calls.shift(); } } } }, businessForNumber: async n => (n === barber.profile.phone_number ? barber : null), getThread: async k => threads.get(k) || null, saveThread: async (k, t) => threads.set(k, t), notify: async (text, payload) => sent.push({ text, payload }), ...extra });
 const text = async (body, deps) => { const res = sres(); await smsIn({ method: "POST", headers: {}, body }, res, deps); return res; };
 let sr = await text({ From: "+37061234567", To: "+37052000111", Body: "Labas, ar turite laiko šeštadienį?" }, sDeps([{ stop_reason: "end_turn", content: [{ type: "text", text: "Labas! Šeštadienį turime 11:30 arba 14:15. Kuris tinka?" }] }]));
 ok("A text to the Harbor number is answered as that business", sr.code === 200 && sr.headers["Content-Type"] === "text/xml" && sr.out.includes("Fade Lab Barbers") && sr.out.includes("14:15") && sDeps.last.system[0].text.includes("Fade Lab Barbers") && sDeps.last.system[0].text.includes("texting by SMS"));
@@ -163,6 +164,44 @@ ok("Website chat answers live and passes messages to the owner", w2.code === 200
 const w3 = sres();
 await widget({ method: "GET", url: "/api/widget?id=zzzz", headers: {} }, w3, { getBusiness: async () => null });
 ok("Website chat refuses unknown businesses", w3.code === 404);
+
+// ---- Results log, weekly report, owner texts ----
+ok("Texts and chats are logged per business", events.some(e => e.id === "barb01" && e.kind === "conversation" && e.channel === "sms") && events.some(e => e.outcome === "booked" && e.channel === "sms") && events.some(e => e.channel === "web" && e.outcome === "message"));
+const { buildReport, countEvents, afterHours } = await import("../api/_lib/report.js");
+const wk = [
+  { kind: "conversation", channel: "call", outcome: "booked", reason: "Skin fade Saturday", after_hours: true, at: new Date().toISOString() },
+  { kind: "conversation", channel: "call", outcome: "info", reason: "Opening hours on Sunday", at: new Date().toISOString() },
+  { kind: "conversation", channel: "sms", reason: "Price of beard trim", at: new Date().toISOString() },
+  { kind: "action", channel: "sms", outcome: "booked", reason: "Beard trim", at: new Date().toISOString() },
+  { kind: "conversation", channel: "web", reason: "Do you take card?", after_hours: true, at: new Date().toISOString() },
+];
+const cnt = countEvents(wk);
+ok("Report counts calls, texts, chats, bookings and after-hours", cnt.conversations === 4 && cnt.calls === 2 && cnt.texts === 1 && cnt.chats === 1 && cnt.booked === 2 && cnt.after_hours === 2);
+let rp; const rAnth = { messages: { create: async p => { rp = p; return { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ top_asks: ["Sunday opening hours", "Card payments"], tip: "Add Sunday hours to your Google profile." }) }] }; } } };
+const rep = await buildReport(barber.profile, wk, { anthropic: rAnth });
+ok("Weekly report says what Harbor did and what customers asked", rep.text.includes("4 conversations") && rep.text.includes("2 booked") && rep.text.includes("Sunday opening hours") && rep.text.includes("Tip:") && rp.model === "claude-haiku-5-5");
+ok("After-hours detection uses Vilnius time", afterHours(new Date("2026-11-28T12:00:00Z")) === true && afterHours(new Date("2026-11-30T10:00:00Z")) === false);
+const quiet = await buildReport(barber.profile, [], {});
+ok("A quiet week still gets a friendly report", quiet.text.includes("quiet week"));
+
+const { default: weekly } = await import("../api/cron/weekly.js");
+const smsOut = []; const cres = sres();
+process.env.CRON_SECRET = "s3cret";
+await weekly({ method: "GET", headers: { authorization: "Bearer s3cret" } }, cres, { listBusinessIds: async () => ["barb01"], getBusiness: async () => barber, getEvents: async () => wk, anthropic: rAnth, sendSms: async (from, to, body) => smsOut.push({ from, to, body }) });
+ok("Monday cron texts each owner their report", JSON.parse(cres.out).sent === 1 && smsOut[0].to === "+37060000999" && smsOut[0].from === "+37052000111" && smsOut[0].body.includes("weekly report"));
+const cbad = sres(); await weekly({ method: "GET", headers: {} }, cbad, {});
+ok("Cron refuses calls without the secret", cbad.code === 401);
+
+let saved = null; const owner = { ...barber, profile: { ...barber.profile, rules: "Kids under 14 need an adult." } };
+const oDeps = sDeps([], { businessForNumber: async () => owner, saveBusiness: async r => { saved = r; owner.profile = r.profile; }, getEvents: async () => wk, anthropic: rAnth });
+let o = await text({ From: "+370 600 00999", To: "+37052000111", Body: "Closed on 24 December" }, oDeps);
+ok("Owner texts an update and Harbor saves it", o.out.includes("Got it") && saved.profile.rules.includes("Owner update") && saved.profile.rules.includes("Closed on 24 December") && saved.profile.rules.includes("Kids under 14"));
+o = await text({ From: "+37060000999", To: "+37052000111", Body: "report" }, oDeps);
+ok("Owner texts REPORT and gets this week's results", o.out.includes("weekly report") && o.out.includes("booked"));
+o = await text({ From: "+37060000999", To: "+37052000111", Body: "UNDO" }, oDeps);
+ok("Owner can undo the last update", o.out.includes("Removed") && !owner.profile.rules.includes("24 December") && owner.profile.rules.includes("Kids under 14"));
+o = await text({ From: "+37061234567", To: "+37052000111", Body: "REPORT" }, sDeps([{ stop_reason: "end_turn", content: [{ type: "text", text: "Sorry, how can I help?" }] }], { businessForNumber: async () => owner }));
+ok("Customers can't use owner commands", !o.out.includes("weekly report"));
 
 console.log = origLog;
 const failed = results.filter(x => !x).length;

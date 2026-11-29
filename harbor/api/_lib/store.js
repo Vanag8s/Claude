@@ -30,6 +30,7 @@ export async function saveBusiness(record) {
   if (URL_ && TOKEN) {
     const old = await getBusiness(record.id);
     await redis("SET", `biz:${record.id}`, JSON.stringify(record));
+    await redis("SADD", "bizset", record.id);
     if (old?.profile?.phone_number && digits(old.profile.phone_number) !== digits(record.profile.phone_number)) await redis("DEL", `num:${digits(old.profile.phone_number)}`);
     if (record.profile.phone_number) await redis("SET", `num:${digits(record.profile.phone_number)}`, record.id);
     return;
@@ -69,4 +70,27 @@ export async function saveThread(key, thread) {
   db.threads = db.threads || {};
   db.threads[key] = t;
   await writeAll(db);
+}
+
+/** Every business id (for the weekly reports). */
+export async function listBusinessIds() {
+  if (URL_ && TOKEN) return (await redis("SMEMBERS", "bizset")) || [];
+  return Object.keys((await readAll()).businesses || {});
+}
+
+/** Call, text and chat outcomes, kept per business (newest first, last 500). */
+export async function logEvent(businessId, ev) {
+  if (!businessId) return;
+  const e = { ...ev, at: ev.at || new Date().toISOString() };
+  if (URL_ && TOKEN) { await redis("LPUSH", `events:${businessId}`, JSON.stringify(e)); await redis("LTRIM", `events:${businessId}`, 0, 499); return; }
+  const db = await readAll();
+  db.events = db.events || {};
+  db.events[businessId] = [e, ...(db.events[businessId] || [])].slice(0, 500);
+  await writeAll(db);
+}
+export async function getEvents(businessId, sinceMs = 0) {
+  let list;
+  if (URL_ && TOKEN) list = ((await redis("LRANGE", `events:${businessId}`, 0, 499)) || []).map(x => JSON.parse(x));
+  else list = (await readAll()).events?.[businessId] || [];
+  return list.filter(e => Date.parse(e.at) >= sinceMs);
 }

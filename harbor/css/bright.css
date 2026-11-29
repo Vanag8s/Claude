@@ -120,3 +120,19 @@ body:has(.hero--bright) .nav:not(.is-scrolled) .nav__toggle span{background:var(
 @media (max-width:640px){.steps--five{grid-template-columns:1fr}.one__list .checks{grid-template-columns:1fr}.one__card{padding:30px 24px}.one__list{padding:28px 22px}.one__card .plan__price b{font-size:58px}}
 .steps--five .step::after{background:linear-gradient(90deg,var(--ocean),var(--mint))}
 .demoline{margin:18px 0 0;font-size:16px;color:var(--ink-2)}.demoline a{color:var(--ocean);font-weight:700}.demoline b{color:var(--ink);margin-left:4px}
+
+/* ---------- Only with Harbor ---------- */
+.beyond{background:#fff}
+.beyond__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.beyond__card{padding:30px 28px;border-radius:24px;background:var(--mist);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.beyond__card h3{font:650 22px/1.25 var(--sans);margin:0}
+.beyond__card p{margin:0;color:var(--ink-2);line-height:1.6}
+.phone-sms{margin-top:auto;padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative}
+.phone-sms .example-tag{align-self:flex-end}
+.sms{margin:0;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.5;max-width:92%}
+.sms--in{background:var(--sky);color:var(--ink);border-bottom-left-radius:5px}
+.sms--out{align-self:flex-end;background:var(--ocean);color:#fff;border-bottom-right-radius:5px}
+.beyond__chan{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
+.beyond__chan li{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+.beyond__chan b{color:var(--ocean)}
+@media (max-width:980px){.beyond__grid{grid-template-columns:1fr}}

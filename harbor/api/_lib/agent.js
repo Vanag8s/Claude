@@ -4,6 +4,10 @@
 import { getAI, modelFor } from "./ai.js";
 import { buildSystem, toolsFor, normalizeProfile } from "./profile.js";
 import { sendSms, postWebhook, ownerPhone } from "./twilio.js";
+import { logEvent as storeLog } from "./store.js";
+import { afterHours } from "./report.js";
+
+const ACTION_OUTCOME = { book: "booked", take_message: "message", capture_sale: "sale", transfer_to_human: "transferred" };
 
 const TEST_RESULTS = {
   book: "Booked (test mode). Confirm the details to the customer.",
@@ -49,6 +53,11 @@ export async function runAgent({ profile: raw, messages, channel = "chat", live 
     const owner = profile.owner_phone || ownerPhone;
     await Promise.allSettled([sendSms(ctx.businessNumber || profile.phone_number, owner, text.slice(0, 600)), postWebhook(payload)]);
   });
+  const log = deps.logEvent || storeLog;
+  if (live && ctx.businessId && ctx.newConversation) {
+    const first = [...messages].reverse().find(m => m.role === "user" && typeof m.content === "string")?.content || "";
+    await log(ctx.businessId, { kind: "conversation", channel, reason: first.replace(/^\(first text from this customer\)\n/, "").slice(0, 100), after_hours: afterHours() }).catch(() => {});
+  }
   const tools = toolsFor(profile);
   const actions = [], said = [];
   let ended = false;
@@ -72,6 +81,7 @@ export async function runAgent({ profile: raw, messages, channel = "chat", live 
       if (call.name === "end_call") ended = true;
       if (live && call.name !== "end_call") {
         const text = ownerLine(profile.company, channel, ctx.from, call.name, call.input);
+        if (ctx.businessId) await log(ctx.businessId, { kind: "action", channel, outcome: ACTION_OUTCOME[call.name], reason: String(call.input?.what || call.input?.message || call.input?.product || call.input?.reason || "").slice(0, 100), urgent: !!call.input?.urgent }).catch(() => {});
         await notify(text, { type: call.name, channel, business: profile.company, business_id: ctx.businessId || null, customer: ctx.from || null, details: call.input, at: new Date().toISOString() }).catch(() => {});
       }
       results.push({ type: "tool_result", tool_use_id: call.id, content: (live ? LIVE_RESULTS : TEST_RESULTS)[call.name] || "ok" });

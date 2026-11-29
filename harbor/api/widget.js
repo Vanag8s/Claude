@@ -29,7 +29,7 @@ export default async function handler(req, res, deps = {}) {
   const messages = cleanHistory(req.body?.messages, 20);
   if (!messages.length || messages.at(-1).role !== "user") return res.status(400).json({ error: "No message" });
   try {
-    const out = await runAgent({ profile: rec.profile, messages, channel: "web", live: true, ctx: { from: "website visitor", businessId: rec.id } }, deps);
+    const out = await runAgent({ profile: rec.profile, messages, channel: "web", live: true, ctx: { from: "website visitor", businessId: rec.id, newConversation: messages.filter(m => m.role === "user").length === 1 } }, deps);
     return res.status(200).json({ reply: out.reply || "Sorry, could you say that again?", done: out.ended });
   } catch {
     return res.status(502).json({ error: "Harbor is busy, please try again." });

@@ -6,6 +6,7 @@ import { verify } from "../_lib/twilio.js";
 import { businessForNumber, getThread, saveThread } from "../_lib/store.js";
 import { runAgent, cleanHistory } from "../_lib/agent.js";
 import { limited } from "../_lib/ratelimit.js";
+import { isOwner, handleOwnerText } from "../_lib/owner-sms.js";
 
 // Carrier keywords: Twilio handles STOP/START/HELP opt-outs itself, so Harbor stays silent on them.
 const KEYWORDS = /^\s*(stop|stopall|unsubscribe|cancel|end|quit|start|unstop|yes|help|info)\s*$/i;
@@ -29,6 +30,12 @@ export default async function handler(req, res, deps = {}) {
   if (!rec) return reply(res, "Thanks for your message! This number isn't set up yet. Please call the business directly.");
   const profile = rec.profile;
 
+  // The owner texting their own Harbor number manages it instead of chatting with it.
+  if (isOwner(rec, From)) {
+    try { return reply(res, await handleOwnerText(rec, text, deps)); }
+    catch { return reply(res, "Sorry, I couldn't save that. Please try again in a minute."); }
+  }
+
   const key = `sms:${rec.id}:${String(From).replace(/\D/g, "")}`;
   const store = { get: deps.getThread || getThread, save: deps.saveThread || saveThread };
   const thread = await store.get(key).catch(() => null);
@@ -36,7 +43,7 @@ export default async function handler(req, res, deps = {}) {
   const history = cleanHistory([...(thread?.messages || []), { role: "user", content: first ? `(first text from this customer)\n${text}` : text }], 20);
 
   try {
-    const out = await runAgent({ profile, messages: history.map(m => ({ ...m })), channel: "sms", live: true, ctx: { from: From, businessNumber: To, businessId: rec.id } }, deps);
+    const out = await runAgent({ profile, messages: history.map(m => ({ ...m })), channel: "sms", live: true, ctx: { from: From, businessNumber: To, businessId: rec.id, newConversation: first } }, deps);
     let answer = out.reply || "Sorry, could you say that again?";
     if (first && !/virtual assistant|AI assistant|\bAI\b/i.test(answer)) answer = `Hi, this is Harbor, the AI assistant for ${profile.company}. ${answer}`;
     await store.save(key, { messages: [...history.filter(m => typeof m.content === "string"), { role: "assistant", content: answer }].slice(-20) }).catch(() => {});
